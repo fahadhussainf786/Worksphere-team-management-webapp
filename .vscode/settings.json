@@ -1,0 +1,22 @@
+{
+  // Hide large generated folders so the source files stay easy to find.
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/vendor": true,
+    "**/.next": true,
+    "**/.claude": true
+  },
+  // Skip generated folders when searching project code.
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/vendor": true,
+    "**/.next": true,
+    "backend/storage/framework/views": true
+  },
+  // Avoid watching generated dependencies and build output.
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/vendor/**": true,
+    "**/.next/**": true
+  }
+}
