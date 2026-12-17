@@ -1,0 +1,8 @@
+free-nextjs-admin-dashboard-template/
+.vscode/
+.env
+**/.env
+node_modules/
+**/node_modules/
+.next/
+**/.next/
