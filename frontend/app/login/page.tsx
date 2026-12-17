@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+import { api } from "@/lib/api";
+
+// The login form. Split out so it can sit inside a Suspense boundary.
+function LoginForm() {
+  // Keep what the user types in the two fields.
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  // Read the URL query, like /login?expired=1.
+  const searchParams = useSearchParams();
+  // If we were sent here because the token died, start with a helpful message.
+  const [error, setError] = useState(
+    searchParams.get("expired") ? "Your session expired. Please log in again." : ""
+  );
+  // Used to move the user to another page after login.
+  const router = useRouter();
+
+  // Runs when the form is submitted.
+  async function handleSubmit(e: React.FormEvent) {
+    // Stop the browser from reloading the page.
+    e.preventDefault();
+    // Clear any old error.
+    setError("");
+
+    try {
+      // Ask the API to log us in.
+      const data = await api("/login", "POST", { email, password });
+      // Save the token so later requests can use it.
+      localStorage.setItem("token", data.token);
+      // Go to the dashboard.
+      router.push("/dashboard");
+    } catch (err) {
+      // Show the error message from the API.
+      setError(err instanceof Error ? err.message : "Login failed");
+    }
+  }
+
+  return (
+    <main className="auth-card app-panel">
+      <p className="eyebrow">Welcome back</p><h1 className="page-title text-3xl">Log in</h1>
+
+      {/* Show the error if there is one. */}
+      {error && (
+        <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+          {error}
+        </p>
+      )}
+
+      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+        {/* Email field. */}
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          className="field"
+        />
+        {/* Password field. */}
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          className="field"
+        />
+        {/* Submit button. */}
+        <button
+          type="submit"
+          className="btn btn-primary w-full"
+        >
+          Log in
+        </button>
+      </form>
+
+      {/* Link to the register page for new users. */}
+      <p className="mt-4 text-center text-sm text-zinc-500">
+        No account?{" "}
+        <Link href="/register" className="text-zinc-900 underline dark:text-zinc-50">
+          Register
+        </Link>
+      </p>
+    </main>
+  );
+}
+
+// The page itself just centers the form and gives it a Suspense boundary,
+// because useSearchParams needs one.
+export default function LoginPage() {
+  return (
+    <div className="auth-shell">
+      <aside className="auth-art"><p className="eyebrow text-teal-300">WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
+      <Suspense fallback={<main className="w-full max-w-sm p-6 text-sm text-zinc-500">Loading…</main>}>
+        <LoginForm />
+      </Suspense></div>
+    </div>
+  );
+}

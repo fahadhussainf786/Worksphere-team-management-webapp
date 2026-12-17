@@ -1,35 +1,44 @@
 # WorkSphere
 
-WorkSphere is a learning-focused project and team management application.
+Multi-tenant SaaS project & task management platform.
 
-## Apps
+A learning project: Laravel backend API + Next.js frontend.
 
-- `frontend` is the Next.js, React, and TypeScript website.
-- `backend` is the Laravel REST API.
+- Specification: `WorkSphere_Project_Requirements.pdf`
+- Progress log: `documentation/development-progress.md`
+- Decisions: `documentation/architecture-decisions.md`
 
-The frontend displays pages. The backend owns validation, business rules, permissions, and data.
+## Layout
 
-Laravel is API-only; its generated Blade/Vite demo was removed to avoid maintaining two frontends.
-VS Code hides dependency and build folders so the app code is easier to browse.
+```
+backend/    Laravel 12 REST API (PHP 8.3, MySQL)
+frontend/   Next.js App Router + TypeScript + Tailwind
+documentation/
+```
 
-## Local setup
+Each app is independently runnable and has its own dependencies, environment
+file, tests and dev server.
 
-Copy `frontend/.env.example` to `frontend/.env.local` if you need to change the API URL.
+## Running locally
 
-Start the backend in one terminal:
+Terminal 1 - backend API on http://localhost:8000
 
-```powershell
+```
 cd backend
 php artisan serve
 ```
 
-Start the frontend in another terminal:
+Terminal 2 - frontend on http://localhost:3000
 
-```powershell
+```
 cd frontend
-npm.cmd run dev
+npm run dev
 ```
 
-Open `http://localhost:3000`. The first workspace dashboard loads its summary from the Laravel API.
+Health check: http://localhost:8000/api/v1/health
 
-MySQL is configured locally for the upcoming database-backed features. The health endpoint remains database-independent.
+## Current phase
+
+Phase 5-7 MVP slices are now present: comments/activity/notifications,
+Super Admin metrics, and simple workspace plans/subscriptions. Full completion
+still requires the remaining roadmap features and acceptance tests.

@@ -1,29 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+// Define the browser title and description.
 export const metadata: Metadata = {
-  title: "WorkSphere",
-  description: "A simple workspace for teams, projects, and tasks.",
+  title: "WorkSphere | Team work, clearly organized",
+  description: "A calm project and task workspace for modern teams.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
-  );
+// Wrap every route with the shared HTML and CSS.
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Render the application language and page content.
+  return <html lang="en"><body>{children}</body></html>;
 }

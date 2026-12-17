@@ -1,65 +1,93 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CardController;
+use App\Http\Controllers\ListController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\WorkspaceController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CollaborationController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\TeamController;
+use App\Http\Controllers\DashboardController;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-// Add versioning to every endpoint in this first API slice.
-Route::prefix('v1')->group(function () {
-    // Report that Laravel is running without checking the database.
-    Route::get('/health', function () {
-        // Return real API status for the frontend setup page.
-        return response()->json([
-            // Tell the frontend whether this API request succeeded.
-            'status' => 'ok',
-            // Identify the backend service in the response.
-            'service' => 'WorkSphere API',
-        ]);
-    });
+// Simple health check that also reports the database status.
+Route::get('/health', function () {
+    // Start with a default message.
+    $database = 'not configured';
 
-    // Return the first simple workspace overview for the dashboard page.
-    Route::get('/dashboard', function () {
-        // Keep this first slice database-free so it runs before MySQL setup.
-        return response()->json([
-            // Give the frontend a friendly heading for the overview.
-            'title' => 'My workspace',
-            // Provide summary cards that later will come from database records.
-            'stats' => [
-                ['label' => 'Projects', 'value' => 0],
-                ['label' => 'Open tasks', 'value' => 0],
-                ['label' => 'Team members', 'value' => 0],
-            ],
-            // Explain what the user can do next while the product is being built.
-            'next_step' => 'Create your first project to start organizing work.',
-            // Include a tiny starter board so the frontend can show the product's main shape.
-            'board' => [
-                [
-                    'name' => 'Backlog',
-                    'color' => 'violet',
-                    'tasks' => [
-                        ['title' => 'Plan the first workspace', 'tag' => 'Planning', 'tone' => 'lavender'],
-                    ],
-                ],
-                [
-                    'name' => 'In progress',
-                    'color' => 'blue',
-                    'tasks' => [
-                        ['title' => 'Shape the dashboard', 'tag' => 'Design', 'tone' => 'sky'],
-                    ],
-                ],
-                [
-                    'name' => 'Done',
-                    'color' => 'coral',
-                    'tasks' => [
-                        ['title' => 'Connect the API', 'tag' => 'Setup', 'tone' => 'peach'],
-                    ],
-                ],
-            ],
-        ]);
-    });
+    try {
+        // Try to open a database connection.
+        DB::connection()->getPdo();
+        // If it worked, say so.
+        $database = 'connected';
+    } catch (Throwable $e) {
+        // If it failed, say so instead of crashing.
+        $database = 'unreachable';
+    }
 
-    // Keep the protected current-user endpoint for the upcoming auth slice.
-    Route::get('/user', function (Request $request) {
-        // Return the signed-in user only after Sanctum authentication succeeds.
-        return $request->user();
-    })->middleware('auth:sanctum');
+    // Return the status as JSON.
+    return response()->json([
+        'app' => config('app.name'),
+        'status' => 'ok',
+        'database' => $database,
+        'time' => now()->toIso8601String(),
+    ]);
+});
+
+// Open routes: anyone can register or log in.
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+
+// Protected routes: you need a valid token to use these.
+Route::middleware('auth:sanctum')->group(function () {
+    // Get the logged-in user.
+    Route::get('/me', [AuthController::class, 'me']);
+    // Log out (delete the current token).
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/verify-email', [AuthController::class, 'verifyEmail']);
+
+    // List the workspaces you belong to.
+    Route::get('/workspaces', [WorkspaceController::class, 'index']);
+    // Create a new workspace; you become its owner.
+    Route::post('/workspaces', [WorkspaceController::class, 'store']);
+    Route::get('/workspaces/{workspace}/members', [TeamController::class, 'members']);
+    Route::post('/workspaces/{workspace}/invitations', [TeamController::class, 'invite']);
+    Route::patch('/workspaces/{workspace}/members/{user}', [TeamController::class, 'changeRole']);
+    Route::post('/invitations/accept', [TeamController::class, 'accept']);
+    Route::get('/workspaces/{workspace}/dashboard', [DashboardController::class, 'show']);
+
+    // Phase 3: projects (boards) inside a workspace.
+    Route::get('/workspaces/{workspace}/projects', [ProjectController::class, 'index']);
+    Route::post('/workspaces/{workspace}/projects', [ProjectController::class, 'store']);
+    // Show one board with its lists and cards.
+    Route::get('/projects/{project}', [ProjectController::class, 'show']);
+    Route::patch('/projects/{project}', [ProjectController::class, 'update']);
+
+    // Phase 4: lists (columns) and cards (tasks).
+    Route::post('/projects/{project}/lists', [ListController::class, 'store']);
+    Route::delete('/lists/{list}', [ListController::class, 'destroy']);
+    Route::post('/lists/{list}/cards', [CardController::class, 'store']);
+    Route::patch('/cards/{card}', [CardController::class, 'update']);
+    Route::patch('/cards/{card}/move', [CardController::class, 'move']);
+    Route::delete('/cards/{card}', [CardController::class, 'destroy']);
+
+    // Phase 5: comments, activity and notifications.
+    Route::get('/cards/{card}/comments', [CollaborationController::class, 'comments']);
+    Route::post('/cards/{card}/comments', [CollaborationController::class, 'addComment']);
+    Route::get('/workspaces/{workspace}/activity', [CollaborationController::class, 'activity']);
+    Route::get('/notifications', [CollaborationController::class, 'notifications']);
+    Route::patch('/notifications/{notification}/read', [CollaborationController::class, 'readNotification']);
+
+    // Phase 6: small protected platform dashboard.
+    Route::get('/admin/overview', [AdminController::class, 'overview']);
+
+    // Phase 7: simple plan and subscription lifecycle.
+    Route::get('/plans', [SubscriptionController::class, 'plans']);
+    Route::get('/workspaces/{workspace}/subscription', [SubscriptionController::class, 'show']);
+    Route::post('/workspaces/{workspace}/subscription', [SubscriptionController::class, 'change']);
 });
