@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { api } from "@/lib/api";
+import ExploreLiveProjectButton from "@/components/ExploreLiveProjectButton";
 
 // The login form. Split out so it can sit inside a Suspense boundary.
 function LoginForm() {
@@ -77,6 +78,11 @@ function LoginForm() {
           Log in
         </button>
       </form>
+
+      {/* One-click entry to the live project, no account needed. */}
+      <div className="mt-6 border-t border-zinc-200 pt-6">
+        <ExploreLiveProjectButton showCaption />
+      </div>
 
       {/* Link to the register page for new users. */}
       <p className="mt-4 text-center text-sm text-zinc-500">

@@ -56,7 +56,7 @@ async function fetchApi(path: string, method: Method, body?: object) {
 
   // If the token is no longer valid, forget it and send the user to login.
   // (Login and register also return 401 for a wrong password, so skip those.)
-  const isAuthPath = path === "/login" || path === "/register";
+  const isAuthPath = path === "/login" || path === "/register" || path === "/demo-login";
   if (res.status === 401 && token && !isAuthPath) {
     // Remove the dead token so it is not sent again.
     localStorage.removeItem("token");
