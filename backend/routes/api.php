@@ -40,6 +40,8 @@ Route::get('/health', function () {
 // Open routes: anyone can register or log in.
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+// Open route: one-click sign-in to the shared demo workspace.
+Route::post('/demo-login', [AuthController::class, 'demoLogin'])->middleware('throttle:10,1');
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 

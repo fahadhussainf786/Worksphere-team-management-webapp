@@ -72,9 +72,42 @@ class AuthController extends Controller
         return response()->json(['message' => 'Logged out.']);
     }
 
+    // Sign a visitor in as the shared demo account ("Explore live
+    // project"). Returns the same { user, token } shape as login,
+    // so the frontend handles it exactly like a normal login.
+    // No demo password exists anywhere in frontend code: the demo
+    // account's password is random and unknown (see the seeder).
+    public function demoLogin(): JsonResponse
+    {
+        // Find the demo account created by DemoWorkspaceSeeder.
+        $user = User::where('email', config('demo.email'))->first();
+
+        // If the seeder has not run yet, say so cleanly.
+        if (! $user) {
+            return response()->json(['message' => 'The live project is not available right now.'], 503);
+        }
+
+        // Make a new API token for the demo account.
+        $token = $user->createToken('web')->plainTextToken;
+
+        // Send the user and token back as JSON, same as login.
+        return response()->json(['user' => $user, 'token' => $token]);
+    }
+
+    // True when the given email belongs to the shared demo account.
+    private function isDemoAccount(string $email): bool
+    {
+        return strcasecmp($email, (string) config('demo.email')) === 0;
+    }
+
     public function forgotPassword(Request $request): JsonResponse
     {
         $data = $request->validate(['email' => 'required|email']);
+        // The demo account is shared by every visitor, so its
+        // password can never be reset or changed.
+        if ($this->isDemoAccount($data['email'])) {
+            return response()->json(['message' => 'This account cannot be changed.'], 403);
+        }
         $user = User::where('email', $data['email'])->first();
         if (! $user) return response()->json(['message' => 'If the email exists, a reset token was created.']);
         $token = Str::random(64);
@@ -85,6 +118,11 @@ class AuthController extends Controller
     public function resetPassword(Request $request): JsonResponse
     {
         $data = $request->validate(['email' => 'required|email', 'token' => 'required', 'password' => 'required|string|min:8']);
+        // The demo account is shared by every visitor, so its
+        // password can never be reset or changed.
+        if ($this->isDemoAccount($data['email'])) {
+            return response()->json(['message' => 'This account cannot be changed.'], 403);
+        }
         $row = \DB::table('password_reset_tokens')->where('email', $data['email'])->first();
         abort_unless($row && Hash::check($data['token'], $row->token_hash ?? $row->token), 422, 'Invalid reset token.');
         User::where('email', $data['email'])->update(['password' => Hash::make($data['password'])]);
