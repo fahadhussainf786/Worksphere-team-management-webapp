@@ -2,11 +2,21 @@
 
 Multi-tenant SaaS project & task management platform.
 
-A learning project: Laravel backend API + Next.js frontend.
+Laravel REST API backend with a Next.js frontend. Open the landing page and
+choose **Explore live project** to look around a sample workspace — no signup
+needed.
 
 - Specification: `WorkSphere_Project_Requirements.pdf`
 - Progress log: `documentation/development-progress.md`
 - Decisions: `documentation/architecture-decisions.md`
+
+## Features
+
+- Multi-tenant workspaces with roles and invitations
+- Project boards with workflow columns, priorities, due dates and assignees
+- Comments, activity feed and notifications
+- Workspace dashboard with project and task stats
+- Free and Pro workspace plans
 
 ## Layout
 
@@ -37,8 +47,9 @@ npm run dev
 
 Health check: http://localhost:8000/api/v1/health
 
-## Current phase
+To create or reset the sample workspace behind **Explore live project**:
 
-Phase 5-7 MVP slices are now present: comments/activity/notifications,
-Super Admin metrics, and simple workspace plans/subscriptions. Full completion
-still requires the remaining roadmap features and acceptance tests.
+```
+cd backend
+php artisan db:seed --class=DemoWorkspaceSeeder
+```
