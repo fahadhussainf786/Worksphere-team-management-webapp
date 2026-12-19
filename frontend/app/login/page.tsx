@@ -46,7 +46,7 @@ function LoginForm() {
 
       {/* Show the error if there is one. */}
       {error && (
-        <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p className="mt-4 rounded-lg border border-red-500/25 bg-red-950/60 p-3 text-sm text-red-200">
           {error}
         </p>
       )}
@@ -80,14 +80,14 @@ function LoginForm() {
       </form>
 
       {/* One-click entry to the live project, no account needed. */}
-      <div className="mt-6 border-t border-zinc-200 pt-6">
+      <div className="mt-6 border-t border-white/10 pt-6">
         <ExploreLiveProjectButton showCaption />
       </div>
 
       {/* Link to the register page for new users. */}
-      <p className="mt-4 text-center text-sm text-zinc-500">
+      <p className="mt-4 text-center text-sm text-zinc-400">
         No account?{" "}
-        <Link href="/register" className="text-zinc-900 underline dark:text-zinc-50">
+        <Link href="/register" className="text-zinc-50 underline decoration-red-600 underline-offset-4 hover:text-red-400">
           Register
         </Link>
       </p>
@@ -100,8 +100,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="auth-shell">
-      <aside className="auth-art"><p className="eyebrow text-teal-300">WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
-      <Suspense fallback={<main className="w-full max-w-sm p-6 text-sm text-zinc-500">Loading…</main>}>
+      <aside className="auth-art"><p className="eyebrow text-red-500">WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
+      <Suspense fallback={<main className="w-full max-w-sm p-6 text-sm text-zinc-400">Loading…</main>}>
         <LoginForm />
       </Suspense></div>
     </div>

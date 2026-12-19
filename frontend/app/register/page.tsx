@@ -37,12 +37,12 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-shell">
-      <aside className="auth-art"><p className="eyebrow text-teal-300">WorkSphere</p><h1>Build momentum together.</h1><p>Start a shared space where every task has a home and every team member knows what matters.</p></aside><div className="auth-form-wrap"><main className="auth-card app-panel">
+      <aside className="auth-art"><p className="eyebrow text-red-500">WorkSphere</p><h1>Build momentum together.</h1><p>Start a shared space where every task has a home and every team member knows what matters.</p></aside><div className="auth-form-wrap"><main className="auth-card app-panel">
         <p className="eyebrow">Start here</p><h1 className="page-title text-3xl">Create account</h1>
 
         {/* Show the error if there is one. */}
         {error && (
-          <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+          <p className="mt-4 rounded-lg border border-red-500/25 bg-red-950/60 p-3 text-sm text-red-200">
             {error}
           </p>
         )}
@@ -86,9 +86,9 @@ export default function RegisterPage() {
         </form>
 
         {/* Link to the login page for existing users. */}
-        <p className="mt-4 text-center text-sm text-zinc-500">
+        <p className="mt-4 text-center text-sm text-zinc-400">
           Already have an account?{" "}
-          <Link href="/login" className="text-zinc-900 underline dark:text-zinc-50">
+          <Link href="/login" className="text-zinc-50 underline decoration-red-600 underline-offset-4 hover:text-red-400">
             Log in
           </Link>
         </p>

@@ -12,11 +12,11 @@ type Project = { id: number; name: string; workspace_id: number; background: str
 
 // Map saved background names to visual gradients.
 const backgrounds: Record<string, string> = {
-  aurora: "linear-gradient(135deg,#123d52 0%,#0e7774 48%,#f1b15e 125%)",
-  forest: "linear-gradient(135deg,#102d2b 0%,#1e6d58 55%,#b49a59 130%)",
-  sunset: "linear-gradient(135deg,#34213f 0%,#a94e52 48%,#f1bd6b 120%)",
-  ocean: "linear-gradient(135deg,#092b48 0%,#1c78a5 55%,#9ed9c9 125%)",
-  midnight: "linear-gradient(135deg,#111827 0%,#25324a 55%,#4b5563 125%)",
+  aurora: "radial-gradient(circle at 85% 0%,rgba(227,6,19,.4) 0,transparent 45%),linear-gradient(150deg,#17171a 0%,#050505 65%)",
+  forest: "radial-gradient(circle at 15% 0%,rgba(46,125,90,.45) 0,transparent 45%),linear-gradient(150deg,#101613 0%,#050505 65%)",
+  sunset: "radial-gradient(circle at 85% 10%,rgba(227,6,19,.5) 0,transparent 50%),linear-gradient(150deg,#1c0a10 0%,#050505 70%)",
+  ocean: "radial-gradient(circle at 15% 0%,rgba(28,120,165,.45) 0,transparent 45%),linear-gradient(150deg,#08131c 0%,#050505 65%)",
+  midnight: "radial-gradient(circle at 50% -10%,rgba(255,255,255,.14) 0,transparent 45%),linear-gradient(150deg,#131316 0%,#050505 70%)",
 };
 
 function BoardContent() {
@@ -132,28 +132,28 @@ function BoardContent() {
   }
 
   // Show a loading state while the board request is running.
-  if (!project) return <div className="app-shell flex"><Sidebar /><main className="app-main"><div className="app-panel p-8 text-slate-500">Loading board…</div></main></div>;
+  if (!project) return <div className="app-shell flex"><Sidebar /><main className="app-main"><div className="app-panel p-8 text-zinc-400">Loading board…</div></main></div>;
 
-  return <div className="flex min-h-screen bg-slate-950 text-white">
+  return <div className="flex min-h-screen bg-[#050505] text-zinc-50">
     <Sidebar />
     <main className="relative min-w-0 flex-1 overflow-hidden" style={{ background: backgrounds[project.background] ?? backgrounds.aurora }}>
-      <div className="absolute inset-0 bg-slate-950/45" />
+      <div className="absolute inset-0 bg-black/40" />
       <div className="relative flex min-h-screen flex-col">
         {/* Board header and actions. */}
-        <header className="border-b border-white/15 bg-slate-950/35 px-5 py-4 backdrop-blur-xl sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-3"><Link href={`/workspace/${project.workspace_id}`} className="text-2xl text-white/60 hover:text-white">←</Link><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-teal-200">Project board</p><h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">{project.name}</h1></div></div><button className="rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-bold text-white transition hover:bg-white/20" onClick={() => setShowBackgrounds((old) => !old)}>Background</button></div>
-          {showBackgrounds && <div className="mt-4 flex flex-wrap gap-2 rounded-xl border border-white/15 bg-slate-950/70 p-3 backdrop-blur-xl">{Object.entries(backgrounds).map(([name, value]) => <button key={name} aria-label={`Use ${name} background`} onClick={() => changeBackground(name)} className="h-9 w-14 rounded-lg border-2 border-white/30 transition hover:scale-105" style={{ background: value }} />)}</div>}
-          <nav className="mt-5 flex gap-5 text-sm font-bold text-white/60"><button className={tab === "board" ? "border-b-2 border-teal-300 pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("board")}>Board</button><button className={tab === "planner" ? "border-b-2 border-teal-300 pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("planner")}>Planner</button><button className={tab === "activity" ? "border-b-2 border-teal-300 pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("activity")}>Activity</button></nav>
+        <header className="border-b border-white/10 bg-black/40 px-5 py-4 backdrop-blur-xl sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-3"><Link href={`/workspace/${project.workspace_id}`} className="text-2xl text-white/60 hover:text-white">←</Link><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-red-400">Project board</p><h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">{project.name}</h1></div></div><button className="rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-bold text-white transition hover:bg-white/20" onClick={() => setShowBackgrounds((old) => !old)}>Background</button></div>
+          {showBackgrounds && <div className="mt-4 flex flex-wrap gap-2 rounded-xl border border-white/15 bg-black/70 p-3 backdrop-blur-xl">{Object.entries(backgrounds).map(([name, value]) => <button key={name} aria-label={`Use ${name} background`} onClick={() => changeBackground(name)} className="h-9 w-14 rounded-lg border-2 border-white/30 transition hover:scale-105" style={{ background: value }} />)}</div>}
+          <nav className="mt-5 flex gap-5 text-sm font-bold text-white/60"><button className={tab === "board" ? "border-b-2 border-[#e30613] pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("board")}>Board</button><button className={tab === "planner" ? "border-b-2 border-[#e30613] pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("planner")}>Planner</button><button className={tab === "activity" ? "border-b-2 border-[#e30613] pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("activity")}>Activity</button></nav>
         </header>
         {error && <p className="mx-5 mt-4 rounded-xl border border-red-300/30 bg-red-950/70 p-3 text-sm text-red-100 sm:mx-8">{error}</p>}
         {tab !== "board" ? <div className="m-5 rounded-2xl border border-white/15 bg-white/10 p-8 text-white/75 backdrop-blur-xl sm:m-8">{tab === "planner" ? "Planner view will show tasks by date." : "Activity will show the latest project changes."}</div> : <div className="flex-1 overflow-x-auto p-5 sm:p-8"><div className="flex min-w-max items-start gap-4">
-          {project.lists.map((column, index) => <section key={column.id} onDragOver={(event) => event.preventDefault()} onDrop={(event) => moveCard(event, column.id)} className="w-[285px] rounded-2xl bg-slate-100/95 p-3 text-slate-900 shadow-2xl shadow-slate-950/20 backdrop-blur-xl transition duration-200 hover:-translate-y-1">
-            <div className="flex items-center justify-between px-2 py-2"><div className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${index === 4 ? "bg-emerald-500" : index === 5 ? "bg-rose-500" : "bg-teal-500"}`} /><h2 className="font-extrabold">{column.name}</h2></div><span className="rounded-full bg-slate-200 px-2 py-1 text-xs font-bold text-slate-500">{column.cards.length}</span></div>
-            <div className="min-h-16 space-y-2 pt-2">{column.cards.map((card) => <article key={card.id} draggable onDragStart={(event) => event.dataTransfer.setData("cardId", String(card.id))} className="group animate-[rise_.35s_ease] rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl active:cursor-grabbing"><div className="flex items-start justify-between gap-2"><p className="text-sm font-bold leading-5">{card.title}</p><button onClick={() => deleteCard(card.id)} aria-label={`Delete ${card.title}`} className="rounded-lg px-2 py-1 text-lg leading-none text-slate-400 transition hover:bg-rose-100 hover:text-rose-600">×</button></div></article>)}</div>
-            <form onSubmit={(event) => addCard(event, column.id)} className="mt-3 flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white/60 p-2"><span className="text-lg text-slate-400">+</span><input value={newCard[column.id] ?? ""} onChange={(event) => setNewCard((old) => ({ ...old, [column.id]: event.target.value }))} placeholder="Add a card" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400" /></form>
+          {project.lists.map((column, index) => <section key={column.id} onDragOver={(event) => event.preventDefault()} onDrop={(event) => moveCard(event, column.id)} className="w-[285px] rounded-[18px] border border-white/10 bg-black/55 p-3 text-zinc-100 shadow-2xl shadow-black/50 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/20">
+            <div className="flex items-center justify-between px-2 py-2"><div className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${index === 4 ? "bg-emerald-500" : index === 5 ? "bg-rose-500" : "bg-[#e30613]"}`} /><h2 className="font-extrabold">{column.name}</h2></div><span className="rounded-full bg-white/10 px-2 py-1 text-xs font-bold text-zinc-400">{column.cards.length}</span></div>
+            <div className="min-h-16 space-y-2 pt-2">{column.cards.map((card) => <article key={card.id} draggable onDragStart={(event) => event.dataTransfer.setData("cardId", String(card.id))} className="group animate-[rise_.35s_ease] rounded-xl border border-white/10 bg-white/[0.06] p-3 shadow-lg shadow-black/30 transition duration-200 hover:-translate-y-1 hover:border-red-600/40 hover:bg-white/[0.09] active:cursor-grabbing"><div className="flex items-start justify-between gap-2"><p className="text-sm font-bold leading-5">{card.title}</p><button onClick={() => deleteCard(card.id)} aria-label={`Delete ${card.title}`} className="rounded-lg px-2 py-1 text-lg leading-none text-zinc-500 transition hover:bg-red-500/15 hover:text-red-400">×</button></div></article>)}</div>
+            <form onSubmit={(event) => addCard(event, column.id)} className="mt-3 flex items-center gap-2 rounded-xl border border-dashed border-white/15 bg-white/[0.04] p-2 transition focus-within:border-red-600/50"><span className="text-lg text-zinc-500">+</span><input value={newCard[column.id] ?? ""} onChange={(event) => setNewCard((old) => ({ ...old, [column.id]: event.target.value }))} placeholder="Add a card" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-zinc-500" /></form>
           </section>)}
         </div></div>}
-        <footer className="border-t border-white/15 bg-slate-950/45 px-5 py-3 text-xs font-bold text-white/60 backdrop-blur-xl sm:px-8">Drag cards between columns · {project.lists.reduce((total, column) => total + column.cards.length, 0)} cards on this board</footer>
+        <footer className="border-t border-white/15 bg-black/40 px-5 py-3 text-xs font-bold text-white/60 backdrop-blur-xl sm:px-8">Drag cards between columns · {project.lists.reduce((total, column) => total + column.cards.length, 0)} cards on this board</footer>
       </div>
     </main>
   </div>;
