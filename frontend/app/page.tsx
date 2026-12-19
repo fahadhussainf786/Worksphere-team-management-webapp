@@ -6,6 +6,7 @@ import ExploreLiveProjectButton from "@/components/ExploreLiveProjectButton";
 import LandingGlow from "@/components/LandingGlow";
 import { Logo } from "@/components/Logo";
 import Reveal from "@/components/Reveal";
+import { API_URL } from "@/lib/api";
 
 // Features shown on the landing page. Every one of these exists
 // in the product today — boards, roles, comments, dashboard, plans.
@@ -37,7 +38,7 @@ export default function Home() {
   // project" feels instant. Fire-and-forget: no UI effect, and
   // errors are ignored on purpose.
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/health`).catch(() => {});
+    fetch(`${API_URL}/api/v1/health`).catch(() => {});
   }, []);
 
   return (

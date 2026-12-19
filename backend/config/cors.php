@@ -19,7 +19,13 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['http://localhost:3000'],
+    // Local frontend by default; on deployment set FRONTEND_URL
+    // in the backend .env to the real frontend address
+    // (comma-separate if there is more than one).
+    'allowed_origins' => array_filter(array_map(
+        'trim',
+        explode(',', env('FRONTEND_URL', 'http://localhost:3000'))
+    )),
 
     'allowed_origins_patterns' => [],
 

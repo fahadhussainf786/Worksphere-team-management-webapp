@@ -1,5 +1,8 @@
 // The base URL of the Laravel API, read from .env.local.
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// Local fallback so a fresh clone works with no env file;
+// on deployment, set NEXT_PUBLIC_API_URL to the real backend.
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 // The HTTP methods we use.
 type Method = "GET" | "POST" | "PATCH" | "DELETE";
