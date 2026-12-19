@@ -128,9 +128,9 @@ input:focus-visible, select:focus-visible {
 }
 
 /* ---------- KPI stat cards (dashboard + admin) ---------- */
-.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0; }
-.kpi-card { position: relative; overflow: hidden; padding: 20px; transition: transform .25s ease, border-color .25s ease; }
-.kpi-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.kpi-card { position: relative; overflow: hidden; padding: 16px; transition: transform .25s ease, border-color .25s ease; }
+.kpi-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
 /* Soft blue glow circle in the corner of each stat card. */
 .kpi-card::after {
   content: ""; position: absolute; right: -26px; bottom: -26px;
@@ -139,7 +139,7 @@ input:focus-visible, select:focus-visible {
 }
 .kpi-label { color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 /* Stat number: Inter semibold, tabular so digits align. */
-.kpi-value { margin-top: 8px; font-size: 32px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; }
+.kpi-value { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -157,6 +157,28 @@ input:focus-visible, select:focus-visible {
 /* Quiet: glass outline button. */
 .btn-quiet { border: 1px solid var(--line-strong); background: rgba(255,255,255,.03); color: var(--ink); }
 .btn-quiet:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.07); transform: translateY(-2px); }
+/* Professional back button: glass pill with arrow + label.
+   Used wherever a page links back to its parent. */
+.back-button {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 8px 14px 8px 11px; cursor: pointer;
+  background: rgba(255,255,255,.05); color: var(--ink);
+  font-size: 13px; font-weight: 700; letter-spacing: .01em;
+  backdrop-filter: blur(8px);
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.back-button:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(37, 99, 235, 0.18);
+  transform: translateX(-2px);
+}
+/* Clear keyboard focus ring. */
+.back-button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35);
+  border-color: var(--accent);
+}
 
 /* ---------- Form fields ---------- */
 .field {
@@ -196,32 +218,32 @@ input:focus-visible, select:focus-visible {
 .auth-card .btn { min-height: 50px; margin-top: 8px; }
 
 /* ---------- Workspace / project cards ---------- */
-.workspace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 15px; }
+/* Compact tidy tiles: narrower columns so more fit per row
+   (about 4 across on desktop), still responsive on mobile. */
+.workspace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .workspace-card {
-  display: block; padding: 22px; border: 1px solid var(--line);
+  display: block; padding: 16px; border: 1px solid var(--line);
   border-radius: var(--radius); background: var(--panel);
   box-shadow: var(--shadow); color: var(--ink); text-align: left;
   transition: transform .25s ease, border-color .25s ease, background .25s ease;
 }
-/* Cards lift and catch a blue edge on hover. */
+/* Cards lift slightly and catch a blue edge on hover. */
 .workspace-card:hover {
   border-color: rgba(56, 189, 248, 0.55);
   background: var(--panel-strong);
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
-/* Premium project tile: blue gradient, orbit-ring detail,
-   refined initial. Gradient varies per project (Logo.tsx). */
+/* Horizontal card row: small tile left, title + meta right. */
+.card-row { display: flex; align-items: center; gap: 12px; }
+/* Premium project tile: blue gradient + orbit-ring detail,
+   no alphabet. Gradient varies per project (Logo.tsx). */
 .project-tile {
-  position: relative; display: grid; place-items: center;
-  width: 46px; height: 46px; border-radius: 14px; overflow: hidden;
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 12px; overflow: hidden;
   border: 1px solid var(--line-strong);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 24px rgba(2, 6, 23, 0.45);
 }
 .project-tile-ring { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
-.project-tile-letter {
-  position: relative; font-size: 19px; font-weight: 800; color: #fff;
-  letter-spacing: -.01em; text-shadow: 0 2px 10px rgba(2, 6, 23, 0.55);
-}
 /* Small rounded label (role, plan, counts). */
 .pill {
   display: inline-flex; align-items: center; gap: 6px;

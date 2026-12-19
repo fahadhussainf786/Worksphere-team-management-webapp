@@ -103,10 +103,15 @@ function WorkspaceContent() {
               className="workspace-card"
               onMouseEnter={() => { api(`/projects/${p.id}`).catch(() => {}); }}
             >
-              {/* Project name. */}
-              <ProjectTile name={p.name} /><h3 className="mt-4 text-lg font-bold">{p.name}</h3>
-              {/* Hint that it opens a board. */}
-              <p className="mt-1 text-sm text-slate-300">Open board →</p>
+              {/* Compact row: small tile, project name + hint. */}
+              <span className="card-row">
+                <ProjectTile name={p.name} />
+                <span className="min-w-0 flex-1">
+                  <h3 className="truncate text-base font-bold">{p.name}</h3>
+                  {/* Hint that it opens a board. */}
+                  <p className="text-xs text-slate-300">Open board →</p>
+                </span>
+              </span>
             </Link>
           ))}
         </div>

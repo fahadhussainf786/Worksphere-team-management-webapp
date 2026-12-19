@@ -87,17 +87,24 @@ function tileGradient(name: string) {
   return TILE_GRADIENTS[hash % TILE_GRADIENTS.length];
 }
 
-// Premium card tile: gradient surface, orbit-ring detail echoing
-// the logo, and the project initial in refined type.
+// Premium card tile: gradient surface with orbit-ring detail
+// echoing the logo. No alphabet/initial — the name is only used
+// to pick this project/workspace's own gradient colour.
 export function ProjectTile({ name }: { name: string }) {
   return (
-    <span className="project-tile" style={{ background: tileGradient(name) }} aria-hidden="true">
-      {/* Orbit ring detail behind the initial. */}
-      <svg className="project-tile-ring" viewBox="0 0 42 42" fill="none">
+    <span
+      className="project-tile"
+      // Fixed small size inline too, so the tile can never blow
+      // up to fill the card even if the stylesheet is stale.
+      style={{ background: tileGradient(name), width: 40, height: 40, flex: "none" }}
+      aria-hidden="true"
+    >
+      {/* Orbit ring + sphere + node, same idea as the logo. */}
+      <svg className="project-tile-ring" viewBox="0 0 42 42" width="100%" height="100%" fill="none">
         <ellipse cx="21" cy="21" rx="17" ry="7" stroke="#7dd3fc" strokeWidth="1.4" opacity="0.55" transform="rotate(-24 21 21)" />
+        <circle cx="21" cy="21" r="5" fill="#e0f2fe" opacity="0.9" />
         <circle cx="35.5" cy="13.5" r="2" fill="#bae6fd" />
       </svg>
-      <span className="project-tile-letter">{name.slice(0, 1).toUpperCase()}</span>
     </span>
   );
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
+import { BackButton } from "@/components/BackButton";
 import { api } from "@/lib/api";
 
 type Card = { id: number; title: string; description: string | null; status: string };
@@ -141,7 +141,7 @@ function BoardContent() {
       <div className="relative flex min-h-screen flex-col">
         {/* Board header and actions. */}
         <header className="border-b border-white/10 bg-black/40 px-5 py-4 backdrop-blur-xl sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-3"><Link href={`/workspace/${project.workspace_id}`} className="text-2xl text-white/60 hover:text-white">←</Link><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-sky-300">Project board</p><h1 className="board-title text-2xl sm:text-3xl">{project.name}</h1></div></div><button className="rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-bold text-white transition hover:bg-white/20" onClick={() => setShowBackgrounds((old) => !old)}>Background</button></div>
+          <div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-4"><BackButton href={`/workspace/${project.workspace_id}`} /><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-sky-300">Project board</p><h1 className="board-title text-2xl sm:text-3xl">{project.name}</h1></div></div><button className="rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-bold text-white transition hover:bg-white/20" onClick={() => setShowBackgrounds((old) => !old)}>Background</button></div>
           {showBackgrounds && <div className="mt-4 flex flex-wrap gap-2 rounded-xl border border-white/15 bg-black/70 p-3 backdrop-blur-xl">{Object.entries(backgrounds).map(([name, value]) => <button key={name} aria-label={`Use ${name} background`} onClick={() => changeBackground(name)} className="h-9 w-14 rounded-lg border-2 border-white/30 transition hover:scale-105" style={{ background: value }} />)}</div>}
           <nav className="mt-5 flex gap-5 text-sm font-bold text-white/60"><button className={tab === "board" ? "border-b-2 border-[#38bdf8] pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("board")}>Board</button><button className={tab === "planner" ? "border-b-2 border-[#38bdf8] pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("planner")}>Planner</button><button className={tab === "activity" ? "border-b-2 border-[#38bdf8] pb-2 text-white" : "pb-2 hover:text-white"} onClick={() => setTab("activity")}>Activity</button></nav>
         </header>

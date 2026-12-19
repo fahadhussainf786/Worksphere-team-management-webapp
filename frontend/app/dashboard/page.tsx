@@ -112,11 +112,15 @@ export default function DashboardPage() {
               className="workspace-card"
               onMouseEnter={() => { api(`/workspaces/${w.id}/projects`).catch(() => {}); }}
             >
-              {/* Card title. */}
-              <ProjectTile name={w.name} /><h3 className="mt-4 text-lg font-bold">{w.name}</h3><p className="mt-1 text-sm text-slate-300">{w.slug}</p>
-              {/* Role badge. */}
-              <span className="pill pill-amber mt-4">
-                {w.role}
+              {/* Compact row: small tile, title + slug, role pill. */}
+              <span className="card-row">
+                <ProjectTile name={w.name} />
+                <span className="min-w-0 flex-1">
+                  <h3 className="truncate text-base font-bold">{w.name}</h3>
+                  <p className="truncate text-xs text-slate-300">{w.slug}</p>
+                </span>
+                {/* Role badge. */}
+                <span className="pill pill-amber shrink-0">{w.role}</span>
               </span>
             </Link>
           ))}
