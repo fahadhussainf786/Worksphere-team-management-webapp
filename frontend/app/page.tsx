@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import ExploreLiveProjectButton from "@/components/ExploreLiveProjectButton";
+import LandingAurora from "@/components/LandingAurora";
 import Reveal from "@/components/Reveal";
 
 // Features shown on the landing page. Every one of these exists
@@ -40,7 +41,9 @@ export default function Home() {
 
   return (
     <div className="app-shell">
-      <main className="mx-auto w-full max-w-5xl px-6 py-16">
+      {/* Mouse-reactive aurora behind the whole landing page. */}
+      <LandingAurora />
+      <main className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16">
         {/* Top bar: brand on the left, account links on the right. */}
         <header className="flex items-center justify-between">
           <p className="brand" style={{ padding: 0 }}><span className="brand-badge">W</span> WorkSphere</p>
@@ -55,7 +58,7 @@ export default function Home() {
         </header>
 
         {/* Hero: headline, one-line pitch, and the way in. */}
-        <section className="hero-glow mt-24 max-w-3xl">
+        <section className="mt-24 max-w-3xl">
           <p className="eyebrow fade-up">Project &amp; task management</p>
           <h1 className="page-title fade-up d1" style={{ fontSize: "clamp(48px, 8vw, 88px)", lineHeight: 0.98 }}>
             Make work feel <span className="serif-accent">lighter.</span>

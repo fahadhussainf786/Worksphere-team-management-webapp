@@ -305,17 +305,13 @@ input:focus-visible, select:focus-visible {
    Reveal component when it scrolls into view) animates it in. */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
-/* Slow breathing blue glow behind the landing hero. */
-.hero-glow { position: relative; }
-.hero-glow::before {
-  content: ""; position: absolute; inset: -120px auto auto -80px;
-  width: 520px; height: 520px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.32) 0, transparent 65%);
-  animation: glow-breathe 7s ease-in-out infinite;
-}
-@keyframes glow-breathe {
-  0%, 100% { opacity: .65; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.08); }
+/* Landing aurora canvas: fixed behind the landing content.
+   The component draws at quarter resolution; CSS stretches it
+   across the whole screen. It never blocks clicks or text. */
+.landing-aurora {
+  position: fixed; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
 }
 
 /* ---------- Responsive ---------- */
