@@ -1,5 +1,28 @@
 import type { Metadata } from "next";
+// Portfolio fonts, self-hosted by next/font at build time (fast,
+// no layout shift): Inter for everything, Playfair italic for
+// small premium accent words in headings.
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+
+// Inter: clean grotesque sans, same weights as the portfolio.
+// Exposed as the CSS variable --font-inter for globals.css.
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+// Playfair Display: italic only, used for accent words.
+// Exposed as the CSS variable --font-playfair for globals.css.
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["400", "500"],
+  variable: "--font-playfair",
+  display: "swap",
+});
 
 // Define the browser title and description.
 export const metadata: Metadata = {
@@ -7,8 +30,13 @@ export const metadata: Metadata = {
   description: "A calm project and task workspace for modern teams.",
 };
 
-// Wrap every route with the shared HTML and CSS.
+// Wrap every route with the shared HTML, fonts and CSS.
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // Render the application language and page content.
-  return <html lang="en"><body>{children}</body></html>;
+  // The two font variables on <body> make the fonts available
+  // to every page; globals.css picks them up from there.
+  return (
+    <html lang="en">
+      <body className={`${inter.variable} ${playfair.variable}`}>{children}</body>
+    </html>
+  );
 }
