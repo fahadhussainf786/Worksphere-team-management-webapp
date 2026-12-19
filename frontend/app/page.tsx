@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import ExploreLiveProjectButton from "@/components/ExploreLiveProjectButton";
+import Reveal from "@/components/Reveal";
 
 // Features shown on the landing page. Every one of these exists
 // in the product today — boards, roles, comments, dashboard, plans.
@@ -42,7 +43,7 @@ export default function Home() {
       <main className="mx-auto w-full max-w-5xl px-6 py-16">
         {/* Top bar: brand on the left, account links on the right. */}
         <header className="flex items-center justify-between">
-          <p className="text-lg font-black tracking-tight">WorkSphere</p>
+          <p className="brand" style={{ padding: 0 }}><span className="brand-badge">W</span> WorkSphere</p>
           <nav className="flex items-center gap-3 text-sm">
             <Link href="/login" className="btn btn-quiet">
               Log in
@@ -54,10 +55,12 @@ export default function Home() {
         </header>
 
         {/* Hero: headline, one-line pitch, and the way in. */}
-        <section className="fade-up mt-20 max-w-2xl">
-          <p className="eyebrow">Project &amp; task management</p>
-          <h1 className="page-title">Make work feel lighter.</h1>
-          <p className="page-subtitle">
+        <section className="hero-glow mt-24 max-w-3xl">
+          <p className="eyebrow fade-up">Project &amp; task management</p>
+          <h1 className="page-title fade-up d1" style={{ fontSize: "clamp(48px, 8vw, 88px)", lineHeight: 0.98 }}>
+            Make work feel <span className="serif-accent">lighter.</span>
+          </h1>
+          <p className="page-subtitle fade-up d2" style={{ fontSize: 17, lineHeight: 1.7 }}>
             WorkSphere brings your team&apos;s projects, tasks and conversations
             into one calm command center — so everyone knows what is happening,
             what is next, and who owns it.
@@ -65,7 +68,7 @@ export default function Home() {
 
           {/* Primary action: straight into the live project.
               Secondary action: create a real account. */}
-          <div className="mt-8 flex flex-wrap items-start gap-4">
+          <div className="fade-up d3 mt-10 flex flex-wrap items-start gap-4">
             <ExploreLiveProjectButton showCaption className="w-56" />
             <Link href="/register" className="btn btn-quiet w-56">
               Create free account
@@ -75,20 +78,23 @@ export default function Home() {
 
         {/* Feature list. */}
         <section className="mt-20 grid gap-4 sm:grid-cols-2">
-          {FEATURES.map((feature) => (
-            <article key={feature.title} className="app-panel p-6">
-              <h2 className="text-base font-extrabold tracking-tight">{feature.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-500">{feature.body}</p>
-            </article>
+          {FEATURES.map((feature, index) => (
+            <Reveal key={feature.title} delay={index * 90}>
+              <article className="app-panel workspace-card h-full p-7">
+                <p className="eyebrow">0{index + 1}</p>
+                <h2 className="mt-3 text-lg font-extrabold tracking-tight">{feature.title}</h2>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">{feature.body}</p>
+              </article>
+            </Reveal>
           ))}
         </section>
 
         {/* Closing line with the account links again. */}
-        <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-8 text-sm text-zinc-500">
+        <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-zinc-500">
           <p>WorkSphere — projects, tasks and teams in one place.</p>
           <p>
             Already have an account?{" "}
-            <Link href="/login" className="font-bold text-zinc-900 underline">
+            <Link href="/login" className="font-bold text-zinc-50 underline decoration-red-600 underline-offset-4 hover:text-red-400">
               Log in
             </Link>
           </p>

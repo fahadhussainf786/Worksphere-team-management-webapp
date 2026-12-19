@@ -60,14 +60,14 @@ export default function ExploreLiveProjectButton({
 
       {/* Small reassurance under the button, when asked for. */}
       {showCaption && (
-        <p className="mt-2 text-center text-xs text-zinc-500">
+        <p className="mt-2 text-center text-xs text-zinc-400">
           Sample workspace — no signup needed
         </p>
       )}
 
       {/* Show the error if there is one. */}
       {error && (
-        <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+        <p className="mt-3 rounded-lg border border-red-500/25 bg-red-950/60 p-3 text-sm text-red-200">
           {error}
         </p>
       )}
