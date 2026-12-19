@@ -38,17 +38,17 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-shell">
-      <aside className="auth-art"><Logo size={44} /><p className="eyebrow text-sky-400" style={{ marginTop: 18 }}>WorkSphere</p><h1>Build momentum together.</h1><p>Start a shared space where every task has a home and every team member knows what matters.</p></aside><div className="auth-form-wrap"><main className="auth-card app-panel">
+      <aside className="auth-art"><Logo size={44} /><p className="eyebrow text-sky-400" style={{ marginTop: 16 }}>WorkSphere</p><h1>Build momentum together.</h1><p>Start a shared space where every task has a home and every team member knows what matters.</p></aside><div className="auth-form-wrap"><main className="auth-card app-panel">
         <p className="eyebrow">Start here</p><h1 className="page-title text-3xl">Create account</h1>
 
         {/* Show the error if there is one. */}
         {error && (
-          <p className="mt-4 rounded-lg border border-sky-400/30 bg-blue-950/70 p-3 text-sm text-sky-100">
+          <p className="mt-4 rounded-xl border border-sky-400/30 bg-blue-950/70 px-4 py-3 text-sm leading-5 text-sky-100">
             {error}
           </p>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-3">
           {/* Name field. */}
           <input
             type="text"

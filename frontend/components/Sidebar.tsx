@@ -87,7 +87,7 @@ export default function Sidebar() {
           <span className="rail-icon">▦</span> Admin
         </Link>
         <p className="rail-label">Your spaces</p>
-        {workspaces.length === 0 && <p className="px-2 py-2 text-sm leading-5 text-slate-300">None yet</p>}
+        {workspaces.length === 0 && <p className="px-3 py-2 text-sm leading-5 text-slate-300">None yet</p>}
         {workspaces.map((w) => (
           <Link
             key={w.id}
@@ -95,9 +95,9 @@ export default function Sidebar() {
             className="rail-link"
           >
             {/* Workspace name. */}
-            <span className="rail-icon text-sky-400">●</span><span className="truncate font-medium">{w.name}</span>
+            <span className="rail-icon text-sky-400">●</span><span className="min-w-0 flex-1 font-medium [overflow-wrap:anywhere]">{w.name}</span>
             {/* Your role in it. */}
-            <span className="ml-auto pl-2 text-xs leading-5 text-slate-500">
+            <span className="ml-auto shrink-0 whitespace-nowrap pl-2 text-xs leading-5 text-slate-500">
               {w.role}
             </span>
           </Link>
@@ -109,12 +109,12 @@ export default function Sidebar() {
         {/* Name and email. */}
         {/* Avatar initial comes from the user name (Alex -> A). */}
         <span className="avatar" aria-hidden="true">{(user?.name?.trim().charAt(0) || "?").toUpperCase()}</span>
-        <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-white">{user?.name}</p>
-        <p className="truncate text-xs text-slate-500">{user?.email}</p></div>
+        <div className="min-w-0 flex-1"><p className="text-sm font-bold leading-5 text-white [overflow-wrap:anywhere]">{user?.name}</p>
+        <p className="text-xs leading-4 text-slate-500 [overflow-wrap:anywhere]">{user?.email}</p></div>
         {/* Logout button. */}
         <button
           onClick={handleLogout}
-          className="text-xs text-slate-500 hover:text-white"
+          className="shrink-0 whitespace-nowrap text-xs leading-5 text-slate-500 hover:text-white"
         >
           Log out
         </button>

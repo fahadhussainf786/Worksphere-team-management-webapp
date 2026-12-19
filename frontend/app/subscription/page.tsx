@@ -69,10 +69,10 @@ export default function SubscriptionPage() {
     <p className="page-subtitle">Choose the amount of room your workspace needs.</p>
     {/* Explains what the user should choose. */}
 
-    <p className="mt-3 text-sm text-sky-300">{message}</p>
+    {message && <p className="mt-3 text-sm leading-5 text-sky-300">{message}</p>}
     {/* Displays the current success or error message. */}
 
-    <div className="workspace-grid page-section">{plans.map((plan) => <button key={plan.id} onClick={() => choose(plan.id)} className="workspace-card text-left"><span className="block w-full"><span className="pill pill-teal">{plan.slug}</span><h2 className="mt-3 text-lg font-bold leading-7">{plan.name}</h2><p className="mt-2 text-xl font-extrabold leading-7">${plan.price_cents / 100}<span className="text-sm font-normal text-slate-300"> / month</span></p></span></button>)}</div>
+    <div className="workspace-grid page-section">{plans.map((plan) => <button key={plan.id} onClick={() => choose(plan.id)} className="workspace-card"><span className="block w-full self-start"><span className="pill pill-teal">{plan.slug}</span><h2 className="mt-3 text-lg font-bold leading-7 [overflow-wrap:anywhere]">{plan.name}</h2><p className="mt-2 text-xl font-extrabold leading-7">${plan.price_cents / 100}<span className="text-sm font-normal text-slate-300"> / month</span></p></span></button>)}</div>
     {/* Shows every plan as a clickable subscription card. */}
 
   </main></div>;

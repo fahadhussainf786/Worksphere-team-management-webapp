@@ -47,12 +47,12 @@ function LoginForm() {
 
       {/* Show the error if there is one. */}
       {error && (
-        <p className="mt-4 rounded-lg border border-sky-400/30 bg-blue-950/70 p-3 text-sm text-sky-100">
+        <p className="mt-4 rounded-xl border border-sky-400/30 bg-blue-950/70 px-4 py-3 text-sm leading-5 text-sky-100">
           {error}
         </p>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+      <form onSubmit={handleSubmit} className="space-y-3">
         {/* Email field. */}
         <input
           type="email"
@@ -101,7 +101,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="auth-shell">
-      <aside className="auth-art"><Logo size={44} /><p className="eyebrow text-sky-400" style={{ marginTop: 18 }}>WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
+      <aside className="auth-art"><Logo size={44} /><p className="eyebrow text-sky-400" style={{ marginTop: 16 }}>WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
       <Suspense fallback={<main className="w-full max-w-sm p-6 text-sm text-slate-300">Loading…</main>}>
         <LoginForm />
       </Suspense></div>

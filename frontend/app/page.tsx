@@ -47,9 +47,9 @@ export default function Home() {
       <LandingGlow />
       <main className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16">
         {/* Top bar: brand on the left, account links on the right. */}
-        <header className="flex items-center justify-between">
+        <header className="flex flex-wrap items-center justify-between gap-4">
           <p className="brand" style={{ padding: 0 }}><Logo size={38} /> WorkSphere</p>
-          <nav className="flex items-center gap-3 text-sm">
+          <nav className="flex flex-wrap items-center gap-3 text-sm">
             <Link href="/login" className="btn btn-quiet">
               Log in
             </Link>
@@ -85,7 +85,7 @@ export default function Home() {
         <section className="mt-20 grid gap-4 sm:grid-cols-2">
           {FEATURES.map((feature, index) => (
             <Reveal key={feature.title} delay={index * 90}>
-              <article className="app-panel workspace-card h-full p-7">
+              <article className="app-panel workspace-card h-full">
                 <p className="eyebrow">0{index + 1}</p>
                 <h2 className="mt-3 text-lg font-extrabold tracking-tight">{feature.title}</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-300">{feature.body}</p>

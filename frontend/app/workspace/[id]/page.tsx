@@ -66,7 +66,7 @@ function WorkspaceContent() {
 
       {/* Main area: create form and project cards. */}
       <main className="app-main fade-up">
-        <header className="topbar"><div><p className="eyebrow">Workspace</p><h1 className="page-title">Projects</h1><p className="page-subtitle">Turn plans into visible, moving work.</p></div><span className="pill pill-teal">{projects.length} boards</span></header>
+        <header className="topbar"><div><p className="eyebrow">Workspace</p><div className="section-title-row"><h1 className="page-title">Projects</h1><span className="pill pill-teal shrink-0">{projects.length} boards</span></div><p className="page-subtitle">Turn plans into visible, moving work.</p></div></header>
 
         {/* Show the error if there is one. */}
         {error && (
@@ -95,7 +95,7 @@ function WorkspaceContent() {
         </form>
 
         {/* Grid of project cards, each a link to the board. */}
-        <div className="workspace-grid page-section">
+        {projects.length > 0 && (<div className="workspace-grid page-section">
           {projects.map((p) => (
             <Link
               key={p.id}
@@ -114,7 +114,7 @@ function WorkspaceContent() {
               </span>
             </Link>
           ))}
-        </div>
+        </div>)}
 
         {/* Friendly empty state. */}
         {projects.length === 0 && (

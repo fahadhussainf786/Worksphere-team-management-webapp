@@ -133,6 +133,8 @@ input:focus-visible, select:focus-visible {
   display: flex; align-items: center; justify-content: space-between;
   gap: var(--s4); margin-bottom: var(--s6); flex-wrap: wrap;
 }
+/* Header actions/badges keep their size; the row wraps instead. */
+.topbar .btn, .topbar .pill { flex: none; white-space: nowrap; }
 
 /* Section block: 32px above, heading row 16px above its grid. */
 .page-section { margin-top: var(--s8); }
@@ -166,7 +168,7 @@ input:focus-visible, select:focus-visible {
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border: 0; border-radius: 12px; padding: 11px 18px; cursor: pointer;
+  border: 0; border-radius: 12px; padding: var(--s3) var(--s4); cursor: pointer;
   font-size: 13px; font-weight: 700; letter-spacing: .01em;
 }
 /* Primary: royal-to-sky blue gradient with a soft glow. */
@@ -226,7 +228,7 @@ input:focus-visible, select:focus-visible {
 /* ---------- Form fields ---------- */
 .field {
   width: 100%; border: 1px solid var(--line); border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04); padding: 12px 14px; color: var(--ink);
+  background: rgba(255, 255, 255, 0.04); padding: var(--s3) var(--s4); color: var(--ink);
   transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
 .field::placeholder { color: var(--faint); }
@@ -251,14 +253,16 @@ input:focus-visible, select:focus-visible {
 }
 /* Marketing panel headline: the one place (with the landing
    hero accent) where Playfair italic stays. */
-.auth-art h1 { max-width: 560px; margin: 18px 0; font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-size: clamp(46px, 6vw, 82px); font-weight: 600; line-height: 1.02; letter-spacing: -.02em; }
+.auth-art h1 { max-width: 560px; margin: var(--s4) 0; font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-size: clamp(46px, 6vw, 82px); font-weight: 600; line-height: 1.02; letter-spacing: -.02em; }
 .auth-art p:last-child { max-width: 430px; color: var(--muted); font-size: 17px; line-height: 1.7; }
 .auth-form-wrap { display: grid; place-items: center; padding: clamp(22px, 6vw, 80px); }
-.auth-card { width: min(100%, 430px); padding: clamp(26px, 4vw, 42px); animation: fade-up .5s ease both; }
+.auth-card { width: min(100%, 430px); padding: clamp(var(--s6), 4vw, var(--s8)); animation: fade-up .5s ease both; }
 .auth-card .page-title { font-size: 30px; }
-.auth-card form { margin-top: 28px; }
+.auth-card form { margin-top: var(--s6); }
 .auth-card .field { min-height: 50px; font-size: 15px; }
-.auth-card .btn { min-height: 50px; margin-top: 8px; }
+/* No extra margin: the form gap (space-y-3) is the one rhythm,
+   so submit sits 12px below the last field like every field. */
+.auth-card .btn { min-height: 50px; }
 
 /* ---------- Workspace / project cards ---------- */
 /* Compact tidy tiles: narrower columns so more fit per row
@@ -299,7 +303,7 @@ input:focus-visible, select:focus-visible {
 .project-tile-ring { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
 /* Small rounded label (role, plan, counts). */
 .pill {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: var(--s1); white-space: nowrap;
   border-radius: 999px; padding: var(--s1) var(--s2); line-height: 16px;
   font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
   border: 1px solid var(--line-strong); color: var(--muted);
@@ -319,7 +323,7 @@ input:focus-visible, select:focus-visible {
   border-right: 1px solid var(--line); color: #c7d6f2;
 }
 /* Brand wordmark: Inter extrabold, like a product logo. */
-.brand { display: flex; align-items: center; gap: 11px; padding: 10px 12px 26px; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.brand { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3) var(--s6); color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 /* Sidebar brand sits on the same 8px inset as the links. */
 .side-rail .brand { gap: var(--s3); padding: 0 var(--s2); margin-bottom: var(--s6); }
 /* Premium logo mark: sphere + orbit, soft blue glow. */
@@ -429,12 +433,19 @@ body:has(.landing-glow) .mouse-glow { display: none; }
 }
 
 /* ---------- Responsive ---------- */
+/* KPI cards go 2-across earlier: at 801-1100px the sidebar and
+   page padding leave too little width for 4 readable cards. */
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 /* Collapse the rail into a mobile navigation row. */
 @media (max-width: 800px) {
-  .side-rail { width: 100%; flex-basis: auto; padding: var(--s4); border-right: 0; border-bottom: 1px solid var(--line); }
+  .side-rail { width: 100%; flex-basis: auto; min-height: 0; padding: var(--s4); border-right: 0; border-bottom: 1px solid var(--line); }
   .side-rail nav { flex-direction: row; overflow-x: auto; gap: var(--s1); }
+  .side-rail nav > * { flex: none; }
   .side-rail .brand { margin-bottom: var(--s4); }
-  .rail-label, .rail-user p, .rail-user button { display: none; }
+  /* Hide labels/name on mobile, but keep Log out reachable. */
+  .rail-label, .rail-user p { display: none; }
   .rail-user { border: 0; padding: 0; }
   .app-shell { display: block; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -442,7 +453,7 @@ body:has(.landing-glow) .mouse-glow { display: none; }
 @media (max-width: 800px) {
   .auth-shell { grid-template-columns: 1fr; }
   .auth-art { display: none; }
-  .auth-form-wrap { min-height: 100vh; padding: 18px; }
+  .auth-form-wrap { min-height: 100vh; padding: var(--s4); }
 }
 
 /* Respect users who turned off animations in device settings:
