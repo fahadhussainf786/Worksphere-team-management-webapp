@@ -46,7 +46,7 @@ function LoginForm() {
 
       {/* Show the error if there is one. */}
       {error && (
-        <p className="mt-4 rounded-lg border border-red-500/25 bg-red-950/60 p-3 text-sm text-red-200">
+        <p className="mt-4 rounded-lg border border-sky-400/30 bg-blue-950/70 p-3 text-sm text-sky-100">
           {error}
         </p>
       )}
@@ -85,9 +85,9 @@ function LoginForm() {
       </div>
 
       {/* Link to the register page for new users. */}
-      <p className="mt-4 text-center text-sm text-zinc-400">
+      <p className="mt-4 text-center text-sm text-slate-300">
         No account?{" "}
-        <Link href="/register" className="text-zinc-50 underline decoration-red-600 underline-offset-4 hover:text-red-400">
+        <Link href="/register" className="text-slate-50 underline decoration-sky-400 underline-offset-4 hover:text-sky-300">
           Register
         </Link>
       </p>
@@ -100,8 +100,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="auth-shell">
-      <aside className="auth-art"><p className="eyebrow text-red-500">WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
-      <Suspense fallback={<main className="w-full max-w-sm p-6 text-sm text-zinc-400">Loading…</main>}>
+      <aside className="auth-art"><p className="eyebrow text-sky-400">WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
+      <Suspense fallback={<main className="w-full max-w-sm p-6 text-sm text-slate-300">Loading…</main>}>
         <LoginForm />
       </Suspense></div>
     </div>

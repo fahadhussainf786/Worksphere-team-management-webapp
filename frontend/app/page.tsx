@@ -83,18 +83,18 @@ export default function Home() {
               <article className="app-panel workspace-card h-full p-7">
                 <p className="eyebrow">0{index + 1}</p>
                 <h2 className="mt-3 text-lg font-extrabold tracking-tight">{feature.title}</h2>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{feature.body}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-300">{feature.body}</p>
               </article>
             </Reveal>
           ))}
         </section>
 
         {/* Closing line with the account links again. */}
-        <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-zinc-500">
+        <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-slate-500">
           <p>WorkSphere — projects, tasks and teams in one place.</p>
           <p>
             Already have an account?{" "}
-            <Link href="/login" className="font-bold text-zinc-50 underline decoration-red-600 underline-offset-4 hover:text-red-400">
+            <Link href="/login" className="font-bold text-slate-50 underline decoration-sky-400 underline-offset-4 hover:text-sky-300">
               Log in
             </Link>
           </p>

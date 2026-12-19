@@ -26,7 +26,7 @@ export default function NotificationsPage() {
   return <div className="app-shell flex"><Sidebar /><main className="app-main fade-up">
     <p className="eyebrow">Stay in the loop</p><h1 className="page-title">Notifications</h1><p className="page-subtitle">Small updates from the work your team is moving.</p>
     <div className="app-panel mt-8 space-y-3 p-4">{items.map((item) => <button key={item.id} onClick={() => markRead(item.id)} className="block w-full rounded-xl border border-transparent p-4 text-left hover:border-white/15 hover:bg-white/5">
-      {item.message} {!item.read_at && <span className="ml-2 text-xs text-red-400">Unread</span>}
+      {item.message} {!item.read_at && <span className="ml-2 text-xs text-sky-300">Unread</span>}
     </button>)}</div>
   </main></div>;
 }

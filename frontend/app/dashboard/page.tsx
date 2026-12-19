@@ -78,7 +78,7 @@ export default function DashboardPage() {
 
         {/* Show the error if there is one. */}
         {error && (
-          <p className="mt-4 rounded-lg border border-red-500/25 bg-red-950/60 p-3 text-sm text-red-200">
+          <p className="mt-4 rounded-lg border border-sky-400/30 bg-blue-950/70 p-3 text-sm text-sky-100">
             {error}
           </p>
         )}
@@ -111,7 +111,7 @@ export default function DashboardPage() {
               className="workspace-card"
             >
               {/* Card title. */}
-              <span className="workspace-mark">{w.name.slice(0, 1).toUpperCase()}</span><h3 className="mt-4 text-lg font-bold">{w.name}</h3><p className="mt-1 text-sm text-zinc-400">{w.slug}</p>
+              <span className="workspace-mark">{w.name.slice(0, 1).toUpperCase()}</span><h3 className="mt-4 text-lg font-bold">{w.name}</h3><p className="mt-1 text-sm text-slate-300">{w.slug}</p>
               {/* Role badge. */}
               <span className="pill pill-amber mt-4">
                 {w.role}

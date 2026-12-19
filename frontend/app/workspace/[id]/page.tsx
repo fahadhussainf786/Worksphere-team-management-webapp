@@ -69,7 +69,7 @@ function WorkspaceContent() {
 
         {/* Show the error if there is one. */}
         {error && (
-          <p className="mt-4 rounded-lg border border-red-500/25 bg-red-950/60 p-3 text-sm text-red-200">
+          <p className="mt-4 rounded-lg border border-sky-400/30 bg-blue-950/70 p-3 text-sm text-sky-100">
             {error}
           </p>
         )}
@@ -104,7 +104,7 @@ function WorkspaceContent() {
               {/* Project name. */}
               <span className="workspace-mark">{p.name.slice(0, 1).toUpperCase()}</span><h3 className="mt-4 text-lg font-bold">{p.name}</h3>
               {/* Hint that it opens a board. */}
-              <p className="mt-1 text-sm text-zinc-400">Open board →</p>
+              <p className="mt-1 text-sm text-slate-300">Open board →</p>
             </Link>
           ))}
         </div>
@@ -123,7 +123,7 @@ function WorkspaceContent() {
 // The page itself adds a Suspense boundary, because useParams needs one.
 export default function WorkspacePage() {
   return (
-    <Suspense fallback={<p className="p-8 text-sm text-zinc-400">Loading…</p>}>
+    <Suspense fallback={<p className="p-8 text-sm text-slate-300">Loading…</p>}>
       <WorkspaceContent />
     </Suspense>
   );

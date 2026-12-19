@@ -83,7 +83,7 @@ export default function Sidebar() {
           <span>▦</span> Admin
         </Link>
         <p className="rail-label">Your spaces</p>
-        {workspaces.length === 0 && <p className="px-2 text-sm text-zinc-400">None yet</p>}
+        {workspaces.length === 0 && <p className="px-2 text-sm text-slate-300">None yet</p>}
         {workspaces.map((w) => (
           <Link
             key={w.id}
@@ -91,9 +91,9 @@ export default function Sidebar() {
             className="rail-link"
           >
             {/* Workspace name. */}
-            <span className="text-red-500">●</span><span className="truncate font-medium">{w.name}</span>
+            <span className="text-sky-400">●</span><span className="truncate font-medium">{w.name}</span>
             {/* Your role in it. */}
-            <span className="ml-auto text-xs text-zinc-500">
+            <span className="ml-auto text-xs text-slate-500">
               {w.role}
             </span>
           </Link>
@@ -105,11 +105,11 @@ export default function Sidebar() {
         {/* Name and email. */}
         <span className="avatar">{user?.name?.slice(0, 1).toUpperCase() ?? "?"}</span>
         <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-white">{user?.name}</p>
-        <p className="truncate text-xs text-zinc-500">{user?.email}</p></div>
+        <p className="truncate text-xs text-slate-500">{user?.email}</p></div>
         {/* Logout button. */}
         <button
           onClick={handleLogout}
-          className="text-xs text-zinc-500 hover:text-white"
+          className="text-xs text-slate-500 hover:text-white"
         >
           Log out
         </button>
