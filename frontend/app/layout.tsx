@@ -14,12 +14,12 @@ const inter = Inter({
   display: "swap",
 });
 
-// Playfair Display: italic only, used for accent words.
+// Playfair Display: italic only, premium headings + accents.
 // Exposed as the CSS variable --font-playfair for globals.css.
 const playfair = Playfair_Display({
   subsets: ["latin"],
   style: ["italic"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-playfair",
   display: "swap",
 });

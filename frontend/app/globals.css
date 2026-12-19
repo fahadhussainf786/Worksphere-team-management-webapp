@@ -2,27 +2,27 @@
 
 /* ============================================================
    WorkSphere premium design system.
-   Same identity as the portfolio: near-black background,
-   off-white text, one red accent, Inter + Playfair italic.
+   Same identity as the portfolio: deep navy background,
+   off-white text, premium blue accents, Inter + Playfair italic.
    Every page uses these tokens, so the whole project matches.
    ============================================================ */
 :root {
-  /* Core palette (portfolio values). */
-  --bg: #050505;            /* near-black page background */
-  --bg-soft: #0b0b0c;       /* slightly lifted black for panels */
-  --panel: rgba(255, 255, 255, 0.04); /* glassy card surface */
-  --panel-strong: rgba(255, 255, 255, 0.07);
-  --ink: #f2f0eb;           /* off-white main text */
-  --muted: #a1a1aa;         /* gray secondary text */
-  --faint: #71717a;         /* dimmest text (labels, hints) */
-  --line: rgba(255, 255, 255, 0.09);  /* hairline borders */
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --accent: #e30613;        /* portfolio red */
-  --accent-soft: #ff4d57;   /* lighter red, readable as small text */
-  --accent-glow: rgba(227, 6, 19, 0.35);
-  --amber: #f2ad4b;         /* kept for role badges */
+  /* Core palette (premium blue values). */
+  --bg: #050b1e;            /* deep navy page background */
+  --bg-soft: #0a1730;       /* lifted navy for panels */
+  --panel: rgba(96, 165, 250, 0.06); /* blue-tinted glass card surface */
+  --panel-strong: rgba(96, 165, 250, 0.11);
+  --ink: #f4f7ff;           /* blue-white main text */
+  --muted: #a9bcdd;         /* blue-gray secondary text */
+  --faint: #7c90b8;         /* dimmest text (labels, hints) */
+  --line: rgba(125, 180, 255, 0.15);  /* blue hairline borders */
+  --line-strong: rgba(125, 180, 255, 0.26);
+  --accent: #2563eb;        /* premium royal blue */
+  --accent-soft: #7dd3fc;   /* sky blue, readable as small text */
+  --accent-glow: rgba(37, 99, 235, 0.45);
+  --amber: #38bdf8;         /* sky blue for role badges (name kept) */
   --radius: 18px;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
 }
 
 /* Tell Tailwind about our fonts and colors so utilities like
@@ -34,7 +34,7 @@
   --color-ink: var(--ink);
 }
 
-/* Page base: near-black, off-white Inter, smooth text. */
+/* Page base: deep navy, blue-white Inter, smooth text. */
 body {
   background: var(--bg);
   color: var(--ink);
@@ -67,32 +67,40 @@ input:focus-visible, select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* Text selection in accent red. */
+/* Text selection in accent blue. */
 ::selection { background: var(--accent); color: #fff; }
 
 /* ---------- App shell ---------- */
-/* Shared canvas: near-black with a faint red glow top-right. */
+/* Shared canvas: deep navy with a faint blue glow top-right. */
 .app-shell {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 85% -10%, rgba(227, 6, 19, 0.13) 0, transparent 34%),
-    radial-gradient(circle at 0% 110%, rgba(255, 255, 255, 0.05) 0, transparent 40%),
+    radial-gradient(circle at 85% -10%, rgba(37, 99, 235, 0.22) 0, transparent 34%),
+    radial-gradient(circle at 0% 110%, rgba(56, 189, 248, 0.10) 0, transparent 40%),
     var(--bg);
 }
 /* Responsive page spacing. */
 .app-main { flex: 1; min-width: 0; padding: 36px clamp(20px, 5vw, 64px); }
 
-/* Small red label above page titles. */
+/* Small sky-blue label above page titles. */
 .eyebrow {
   color: var(--accent-soft);
   font-size: 11px; font-weight: 800;
   letter-spacing: .16em; text-transform: uppercase;
 }
-/* Big page heading. */
+/* Big page heading: Playfair italic, premium like the landing.
+   Used on dashboard, workspace, admin, auth and every app page. */
 .page-title {
   margin: 8px 0 0;
-  font-size: clamp(30px, 4vw, 46px);
-  font-weight: 800; line-height: 1.05; letter-spacing: -.045em;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 600; line-height: 1.08; letter-spacing: -.02em;
+}
+/* Section headings inside the app get the same premium italic. */
+.app-main h2, .workspace-card h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic; font-weight: 600; letter-spacing: -.01em;
 }
 /* Gray line under the heading. */
 .page-subtitle { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 560px; }
@@ -115,14 +123,14 @@ input:focus-visible, select:focus-visible {
 .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0; }
 .kpi-card { position: relative; overflow: hidden; padding: 20px; transition: transform .25s ease, border-color .25s ease; }
 .kpi-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-/* Soft red glow circle in the corner of each stat card. */
+/* Soft blue glow circle in the corner of each stat card. */
 .kpi-card::after {
   content: ""; position: absolute; right: -26px; bottom: -26px;
   width: 76px; height: 76px; border-radius: 50%;
   background: radial-gradient(circle, var(--accent-glow) 0, transparent 70%);
 }
 .kpi-label { color: var(--faint); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.kpi-value { margin-top: 8px; font-size: 32px; font-weight: 800; letter-spacing: -.03em; }
+.kpi-value { margin-top: 8px; font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-size: 36px; font-weight: 600; letter-spacing: -.01em; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -130,12 +138,12 @@ input:focus-visible, select:focus-visible {
   border: 0; border-radius: 12px; padding: 11px 18px; cursor: pointer;
   font-size: 13px; font-weight: 700; letter-spacing: .01em;
 }
-/* Primary: accent red with a soft glow, lifts on hover. */
+/* Primary: royal-to-sky blue gradient with a soft glow. */
 .btn-primary {
-  background: var(--accent); color: #fff;
+  background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff;
   box-shadow: 0 10px 28px var(--accent-glow);
 }
-.btn-primary:hover { background: #f40a18; transform: translateY(-2px); box-shadow: 0 14px 34px var(--accent-glow); }
+.btn-primary:hover { background: linear-gradient(135deg, #3b82f6, #0ea5e9); transform: translateY(-2px); box-shadow: 0 14px 34px var(--accent-glow); }
 .btn-primary:active { transform: translateY(0); }
 /* Quiet: glass outline button. */
 .btn-quiet { border: 1px solid var(--line-strong); background: rgba(255,255,255,.03); color: var(--ink); }
@@ -150,24 +158,24 @@ input:focus-visible, select:focus-visible {
 .field::placeholder { color: var(--faint); }
 .field:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(227, 6, 19, 0.16);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
   background: rgba(255, 255, 255, 0.06);
   outline: 0;
 }
 
 /* ---------- Auth pages (login + register) ---------- */
 .auth-shell { display: grid; min-height: 100vh; grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr); background: var(--bg); }
-/* Left art panel: near-black with red glow, big portfolio type. */
+/* Left art panel: deep navy with blue glow, big premium type. */
 .auth-art {
   display: flex; flex-direction: column; justify-content: center;
   padding: clamp(32px, 9vw, 120px); color: var(--ink);
   background:
-    radial-gradient(circle at 20% 15%, rgba(227, 6, 19, 0.28) 0, transparent 42%),
-    radial-gradient(circle at 90% 95%, rgba(255, 255, 255, 0.08) 0, transparent 45%),
-    linear-gradient(160deg, #0d0d0e 0%, #050505 70%);
+    radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.38) 0, transparent 42%),
+    radial-gradient(circle at 90% 95%, rgba(56, 189, 248, 0.16) 0, transparent 45%),
+    linear-gradient(160deg, #0b1b3a 0%, #050b1e 70%);
   border-right: 1px solid var(--line);
 }
-.auth-art h1 { max-width: 560px; margin: 18px 0; font-size: clamp(44px, 6vw, 78px); font-weight: 800; line-height: .98; letter-spacing: -.05em; }
+.auth-art h1 { max-width: 560px; margin: 18px 0; font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-size: clamp(46px, 6vw, 82px); font-weight: 600; line-height: 1.02; letter-spacing: -.02em; }
 .auth-art p:last-child { max-width: 430px; color: var(--muted); font-size: 17px; line-height: 1.7; }
 .auth-form-wrap { display: grid; place-items: center; padding: clamp(22px, 6vw, 80px); }
 .auth-card { width: min(100%, 430px); padding: clamp(26px, 4vw, 42px); animation: fade-up .5s ease both; }
@@ -184,9 +192,9 @@ input:focus-visible, select:focus-visible {
   box-shadow: var(--shadow); color: var(--ink); text-align: left;
   transition: transform .25s ease, border-color .25s ease, background .25s ease;
 }
-/* Cards lift and catch a red edge on hover. */
+/* Cards lift and catch a blue edge on hover. */
 .workspace-card:hover {
-  border-color: rgba(227, 6, 19, 0.45);
+  border-color: rgba(56, 189, 248, 0.55);
   background: var(--panel-strong);
   transform: translateY(-4px);
 }
@@ -194,7 +202,7 @@ input:focus-visible, select:focus-visible {
 .workspace-mark {
   display: grid; place-items: center; width: 42px; height: 42px;
   border-radius: 13px; font-size: 18px; font-weight: 800; color: #fff;
-  background: linear-gradient(145deg, #2a2a2c, #101011);
+  background: linear-gradient(145deg, #1d4ed8, #0b2a6b);
   border: 1px solid var(--line-strong);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
 }
@@ -207,39 +215,39 @@ input:focus-visible, select:focus-visible {
   background: rgba(255, 255, 255, 0.04);
 }
 /* Accent pill (was teal in the old theme, class name kept). */
-.pill-teal { color: var(--accent-soft); border-color: rgba(227, 6, 19, 0.4); background: rgba(227, 6, 19, 0.1); }
-/* Amber pill for roles. */
-.pill-amber { color: var(--amber); border-color: rgba(242, 173, 75, 0.35); background: rgba(242, 173, 75, 0.08); }
+.pill-teal { color: var(--accent-soft); border-color: rgba(56, 189, 248, 0.45); background: rgba(37, 99, 235, 0.16); }
+/* Sky pill for roles (class name kept). */
+.pill-amber { color: var(--amber); border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.1); }
 /* Friendly empty-state panel. */
 .empty-state { padding: 28px; color: var(--muted); font-size: 14px; text-align: center; }
 
 /* ---------- Sidebar rail ---------- */
 .side-rail {
   width: 262px; flex: 0 0 262px; padding: 22px 14px;
-  background: linear-gradient(180deg, #0a0a0b 0%, #050505 100%);
-  border-right: 1px solid var(--line); color: #d4d4d8;
+  background: linear-gradient(180deg, #071228 0%, #050b1e 100%);
+  border-right: 1px solid var(--line); color: #c7d6f2;
 }
-.brand { display: flex; align-items: center; gap: 11px; padding: 10px 12px 26px; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
-/* Red W badge next to the brand name. */
+.brand { display: flex; align-items: center; gap: 11px; padding: 10px 12px 26px; color: var(--ink); font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+/* Blue W badge next to the brand name. */
 .brand-badge {
   display: grid; place-items: center; width: 34px; height: 34px;
-  border-radius: 11px; background: var(--accent); color: #fff;
+  border-radius: 11px; background: linear-gradient(145deg, #2563eb, #0284c7); color: #fff;
   box-shadow: 0 8px 22px var(--accent-glow);
 }
 .rail-label { padding: 18px 12px 7px; color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .rail-link {
   display: flex; align-items: center; gap: 10px; margin: 3px 0;
-  border-radius: 11px; padding: 10px 12px; color: #a1a1aa;
+  border-radius: 11px; padding: 10px 12px; color: #a9bcdd;
   font-size: 13px; font-weight: 600;
 }
 .rail-link:hover { background: rgba(255, 255, 255, 0.06); color: #fff; transform: translateX(2px); }
-/* Active page: soft surface + red edge bar. */
-.rail-link-active { background: rgba(255, 255, 255, 0.08); color: #fff; box-shadow: inset 3px 0 var(--accent); }
+/* Active page: soft blue surface + blue edge bar. */
+.rail-link-active { background: rgba(37, 99, 235, 0.18); color: #fff; box-shadow: inset 3px 0 var(--accent); }
 .rail-user { margin-top: auto; border-top: 1px solid var(--line); padding: 18px 10px 4px; }
 .avatar {
   display: grid; place-items: center; width: 36px; height: 36px;
   border-radius: 12px; font-weight: 800; color: #fff;
-  background: linear-gradient(145deg, #3f3f46, #18181b);
+  background: linear-gradient(145deg, #2563eb, #0a2a66);
   border: 1px solid var(--line-strong);
 }
 
@@ -249,15 +257,15 @@ input:focus-visible, select:focus-visible {
 .board-column {
   width: 285px; min-height: 340px; padding: 13px;
   border: 1px solid var(--line); border-radius: var(--radius);
-  background: rgba(5, 5, 5, 0.55); backdrop-filter: blur(10px);
+  background: rgba(5, 11, 30, 0.62); backdrop-filter: blur(10px);
 }
 .task-card {
   margin-top: 10px; border: 1px solid var(--line); border-radius: 14px;
   background: rgba(255, 255, 255, 0.06); padding: 14px; color: var(--ink);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); cursor: grab;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45); cursor: grab;
   transition: transform .2s ease, border-color .2s ease, background .2s ease;
 }
-.task-card:hover { transform: translateY(-2px); border-color: rgba(227, 6, 19, 0.4); background: rgba(255, 255, 255, 0.09); }
+.task-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.5); background: rgba(255, 255, 255, 0.09); }
 
 /* Compact board tabs. */
 .tab-row { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
@@ -285,12 +293,12 @@ input:focus-visible, select:focus-visible {
    Reveal component when it scrolls into view) animates it in. */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
-/* Slow breathing red glow behind the landing hero. */
+/* Slow breathing blue glow behind the landing hero. */
 .hero-glow { position: relative; }
 .hero-glow::before {
   content: ""; position: absolute; inset: -120px auto auto -80px;
   width: 520px; height: 520px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(227, 6, 19, 0.22) 0, transparent 65%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.32) 0, transparent 65%);
   animation: glow-breathe 7s ease-in-out infinite;
 }
 @keyframes glow-breathe {
@@ -323,4 +331,10 @@ input:focus-visible, select:focus-visible {
     transition-duration: .01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* Project board title: premium Playfair italic. */
+.board-title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic; font-weight: 600; letter-spacing: -.01em;
 }
