@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { api } from "@/lib/api";
-import { coverGradient } from "@/lib/covers";
+import { ProjectTile } from "@/components/Logo";
 
 // The shape of one workspace in the list.
 type Workspace = { id: number; name: string; slug: string; role: string; stats?: Stats };
@@ -109,21 +109,15 @@ export default function DashboardPage() {
             <Link
               key={w.id}
               href={`/workspace/${w.id}`}
-              className="board-tile"
+              className="workspace-card"
               onMouseEnter={() => { api(`/workspaces/${w.id}/projects`).catch(() => {}); }}
             >
-              {/* Trello-style color cover, no logo on the card. */}
-              <div className="board-cover" style={{ background: coverGradient(w.name) }} />
-              <div className="board-tile-body">
-                <h3 className="board-tile-title">{w.name}</h3>
-                {/* Meta: board/task counts and your role. */}
-                <p className="board-meta">
-                  <span>{w.stats?.projects ?? 0} boards</span>
-                  <span>·</span>
-                  <span>{w.stats?.tasks ?? 0} tasks</span>
-                  <span className="pill pill-amber ml-auto">{w.role}</span>
-                </p>
-              </div>
+              {/* Card title. */}
+              <ProjectTile name={w.name} /><h3 className="mt-4 text-lg font-bold">{w.name}</h3><p className="mt-1 text-sm text-slate-300">{w.slug}</p>
+              {/* Role badge. */}
+              <span className="pill pill-amber mt-4">
+                {w.role}
+              </span>
             </Link>
           ))}
         </div></section>

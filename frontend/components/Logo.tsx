@@ -70,4 +70,36 @@ export function Logo({ size = 34 }: { size?: number }) {
   );
 }
 
+// Blue-family gradients for project/workspace tiles. Each project
+// picks one by name, so cards feel designed, not stamped alike.
+const TILE_GRADIENTS = [
+  "linear-gradient(145deg, #2563eb, #0b2a6b)", // royal
+  "linear-gradient(145deg, #0284c7, #082f5e)", // ocean
+  "linear-gradient(145deg, #4f46e5, #1e1b6e)", // indigo
+  "linear-gradient(145deg, #0891b2, #083344)", // cyan
+  "linear-gradient(145deg, #1d4ed8, #172554)", // deep blue
+];
+
+// Small stable hash so a project always keeps its own gradient.
+function tileGradient(name: string) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  return TILE_GRADIENTS[hash % TILE_GRADIENTS.length];
+}
+
+// Premium card tile: gradient surface, orbit-ring detail echoing
+// the logo, and the project initial in refined type.
+export function ProjectTile({ name }: { name: string }) {
+  return (
+    <span className="project-tile" style={{ background: tileGradient(name) }} aria-hidden="true">
+      {/* Orbit ring detail behind the initial. */}
+      <svg className="project-tile-ring" viewBox="0 0 42 42" fill="none">
+        <ellipse cx="21" cy="21" rx="17" ry="7" stroke="#7dd3fc" strokeWidth="1.4" opacity="0.55" transform="rotate(-24 21 21)" />
+        <circle cx="35.5" cy="13.5" r="2" fill="#bae6fd" />
+      </svg>
+      <span className="project-tile-letter">{name.slice(0, 1).toUpperCase()}</span>
+    </span>
+  );
+}
+
 export default Logo;

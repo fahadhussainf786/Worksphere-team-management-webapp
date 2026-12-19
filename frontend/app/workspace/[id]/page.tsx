@@ -5,10 +5,10 @@ import { useParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { api } from "@/lib/api";
-import { coverGradient } from "@/lib/covers";
+import { ProjectTile } from "@/components/Logo";
 
 // One project (board) as the API returns it.
-type Project = { id: number; name: string; workspace_id: number; background?: string; lists_count?: number; cards_count?: number };
+type Project = { id: number; name: string; workspace_id: number };
 
 // The page content. Split out so it can sit inside a Suspense boundary.
 function WorkspaceContent() {
@@ -100,20 +100,13 @@ function WorkspaceContent() {
             <Link
               key={p.id}
               href={`/project/${p.id}`}
-              className="board-tile"
+              className="workspace-card"
               onMouseEnter={() => { api(`/projects/${p.id}`).catch(() => {}); }}
             >
-              {/* Trello-style color cover, no logo on the card. */}
-              <div className="board-cover" style={{ background: coverGradient(p.name) }} />
-              <div className="board-tile-body">
-                <h3 className="board-tile-title">{p.name}</h3>
-                {/* Meta: list/card counts when the API sends them. */}
-                <p className="board-meta">
-                  {p.lists_count !== undefined && <span>{p.lists_count} lists</span>}
-                  {p.cards_count !== undefined && <><span>·</span><span>{p.cards_count} cards</span></>}
-                  <span className="ml-auto text-sky-300">Open board →</span>
-                </p>
-              </div>
+              {/* Project name. */}
+              <ProjectTile name={p.name} /><h3 className="mt-4 text-lg font-bold">{p.name}</h3>
+              {/* Hint that it opens a board. */}
+              <p className="mt-1 text-sm text-slate-300">Open board →</p>
             </Link>
           ))}
         </div>
