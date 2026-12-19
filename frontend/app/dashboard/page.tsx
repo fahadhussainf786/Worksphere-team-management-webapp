@@ -85,26 +85,26 @@ export default function DashboardPage() {
         )}
 
         {/* Create form. */}
-        <form onSubmit={handleCreate} className="app-panel create-form">
+        <form onSubmit={handleCreate} className="app-panel create-form flex flex-nowrap items-center gap-2 p-2">
           {/* Name input. */}
           <input
             id="new-workspace" value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="New workspace name"
             required
-            className="field flex-1"
+            className="field min-w-0 flex-1"
           />
           {/* Create button. */}
           <button
             type="submit"
-            className="btn btn-primary"
+            className="btn btn-primary shrink-0"
           >
             Create
           </button>
         </form>
 
         {/* Grid of workspace cards, each a link into that workspace. */}
-        <section className="page-section"><div className="section-head"><div><p className="eyebrow">Your spaces</p><h2 className="section-title">Workspaces</h2></div><span className="pill pill-teal">{workspaces.length} active</span></div><div className="workspace-grid">
+        <section className="page-section"><div className="section-head"><p className="eyebrow">Your spaces</p><div className="section-title-row"><h2 className="section-title">Workspaces</h2><span className="pill pill-teal">{workspaces.length} active</span></div></div><div className="workspace-grid">
           {workspaces.map((w) => (
             <Link
               key={w.id}
@@ -116,8 +116,8 @@ export default function DashboardPage() {
               <span className="card-row">
                 <ProjectTile name={w.name} />
                 <span className="min-w-0 flex-1">
-                  <h3 className="card-title truncate">{w.name}</h3>
-                  <p className="card-meta truncate">{w.slug}</p>
+                  <h3 className="card-title">{w.name}</h3>
+                  <p className="card-meta">{w.slug}</p>
                 </span>
                 {/* Role badge. */}
                 <span className="pill pill-amber shrink-0">{w.role}</span>

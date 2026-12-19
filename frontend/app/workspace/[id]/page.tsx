@@ -76,19 +76,19 @@ function WorkspaceContent() {
         )}
 
         {/* Create form. */}
-        <form onSubmit={handleCreate} className="app-panel create-form">
+        <form onSubmit={handleCreate} className="app-panel create-form flex flex-nowrap items-center gap-2 p-2">
           {/* Name input. */}
           <input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="New project name"
             required
-            className="field flex-1"
+            className="field min-w-0 flex-1"
           />
           {/* Create button. */}
           <button
             type="submit"
-            className="btn btn-primary"
+            className="btn btn-primary shrink-0"
           >
             Create
           </button>
@@ -107,7 +107,7 @@ function WorkspaceContent() {
               <span className="card-row">
                 <ProjectTile name={p.name} />
                 <span className="min-w-0 flex-1">
-                  <h3 className="card-title truncate">{p.name}</h3>
+                  <h3 className="card-title">{p.name}</h3>
                   {/* Hint that it opens a board. */}
                   <p className="card-meta">Open board →</p>
                 </span>

@@ -107,7 +107,8 @@ export default function Sidebar() {
       {/* Logged-in user and logout at the bottom. */}
       <div className="rail-user flex items-center gap-3">
         {/* Name and email. */}
-        <span className="avatar">{user?.name?.slice(0, 1).toUpperCase() ?? "?"}</span>
+        {/* Avatar initial comes from the user name (Alex -> A). */}
+        <span className="avatar" aria-hidden="true">{(user?.name?.trim().charAt(0) || "?").toUpperCase()}</span>
         <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-white">{user?.name}</p>
         <p className="truncate text-xs text-slate-500">{user?.email}</p></div>
         {/* Logout button. */}
