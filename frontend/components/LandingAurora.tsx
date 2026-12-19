@@ -235,12 +235,21 @@ export default function LandingAurora() {
       stirY *= 0.94;
     }
 
-    // Quarter-resolution canvas: CSS stretches it full-screen.
-    // This is the same performance trick as the portfolio hero.
+    // Quarter-resolution drawing surface, stretched to the full
+    // screen by CSS (the soft gradients hide the low resolution).
+    // IMPORTANT: canvas.width/height above are only the drawing
+    // pixels. The size you SEE comes from the element's style.
+    // We set that style here AND inline on the <canvas> below, so
+    // the background always covers the whole viewport even if the
+    // stylesheet class is missing or stale — without it, the
+    // canvas shrinks to its quarter-size drawing pixels and shows
+    // as a small rectangle in the top-left corner.
     function resize() {
       if (!canvas) return;
       canvas.width = Math.max(2, Math.floor(window.innerWidth / 4));
       canvas.height = Math.max(2, Math.floor(window.innerHeight / 4));
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
       if (reducedMotion) draw(1200);
     }
 
@@ -290,5 +299,23 @@ export default function LandingAurora() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="landing-aurora" aria-hidden="true" />;
+  // Inline style guarantees full-screen size from the first paint,
+  // before/without the .landing-aurora stylesheet class. The class
+  // in globals.css says the same thing as a second safety net.
+  return (
+    <canvas
+      ref={canvasRef}
+      className="landing-aurora"
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 0,
+        display: "block",
+        width: "100vw",
+        height: "100dvh",
+        pointerEvents: "none",
+      }}
+    />
+  );
 }
