@@ -101,6 +101,7 @@ function WorkspaceContent() {
               key={p.id}
               href={`/project/${p.id}`}
               className="board-tile"
+              onMouseEnter={() => { api(`/projects/${p.id}`).catch(() => {}); }}
             >
               {/* Trello-style color cover, no logo on the card. */}
               <div className="board-cover" style={{ background: coverGradient(p.name) }} />

@@ -29,11 +29,14 @@ export default function Sidebar() {
       return;
     }
 
-    // Ask the API who we are and what workspaces we have.
-    Promise.all([api("/me"), api("/workspaces")])
-      .then(([me, list]) => {
+    // One call for user + workspaces (the API includes the user
+    // in /workspaces). Before this was /me + /workspaces on every
+    // page, and the local server answers calls one at a time,
+    // so each extra call made every page load slower.
+    api("/workspaces")
+      .then((list) => {
         // Save the user so we can show their name.
-        setUser(me.user);
+        setUser(list.user);
         // Save the workspace list.
         setWorkspaces(list.workspaces);
       })

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Card;
 use App\Models\Project;
 use App\Models\Plan;
 use App\Models\Subscription;
@@ -25,7 +26,16 @@ class ProjectController extends Controller
         $request->user()->memberOf($workspace);
 
         // Load every project of this workspace, newest first.
-        $projects = $workspace->projects()->latest()->get();
+        // Only the columns the cards use, with list/card counts
+        // counted inside this same query (no extra round trips).
+        $projects = $workspace->projects()
+            ->select(['id', 'name', 'workspace_id', 'background', 'created_at'])
+            ->withCount('lists')
+            ->addSelect(['cards_count' => Card::selectRaw('COUNT(*)')
+                ->join('project_lists', 'project_lists.id', '=', 'cards.project_list_id')
+                ->whereColumn('project_lists.project_id', 'projects.id')])
+            ->latest()
+            ->get();
 
         // Send the list back as JSON.
         return response()->json(['projects' => $projects]);
@@ -61,13 +71,22 @@ class ProjectController extends Controller
     public function show(Request $request, Project $project): JsonResponse
     {
         // Confirm that the current user can view this project.
-        // Stop with 403 if the user is not in the project's workspace.
-        $request->user()->memberOf($project->workspace);
+        // Pass the id directly: loading the workspace model just
+        // to check membership would cost an extra query.
+        $request->user()->memberOf($project->workspace_id);
 
-        // Upgrade older projects to the standard board layout when needed.
-        $this->ensureDefaultColumns($project);
-        // Load columns and cards together for one board response.
-        $project->load('lists.cards');
+        // Load lists, cards and assignees together (3 queries),
+        // only the columns the board screen uses.
+        $this->loadBoard($project);
+
+        // Older boards may miss standard columns. Only then pay
+        // for the upgrade check (normal boards skip it entirely;
+        // before, this ran an extra query on EVERY board load).
+        $defaultKeys = collect(self::DEFAULT_COLUMNS)->pluck('key');
+        if ($project->lists->whereIn('key', $defaultKeys)->count() !== count(self::DEFAULT_COLUMNS)) {
+            $this->ensureDefaultColumns($project);
+            $this->loadBoard($project);
+        }
 
         // Send the board back as JSON.
         return response()->json(['project' => $project]);
@@ -76,12 +95,23 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project): JsonResponse
     {
         // Confirm that the current user can edit this project.
-        $request->user()->memberOf($project->workspace);
+        $request->user()->memberOf($project->workspace_id);
         // Accept only the project fields this screen can change.
         $data = $request->validate(['name' => 'sometimes|string|max:255', 'background' => 'sometimes|in:aurora,forest,sunset,ocean,midnight']);
         // Save the new project settings.
         $project->update($data);
         return response()->json(['project' => $project]);
+    }
+
+    // Load the whole board (lists + cards + assignees) with
+    // only the columns the board screen shows.
+    private function loadBoard(Project $project): void
+    {
+        $project->load([
+            'lists' => fn ($query) => $query->select(['id', 'project_id', 'name', 'key', 'position']),
+            'lists.cards' => fn ($query) => $query->select(['id', 'project_list_id', 'title', 'description', 'position', 'status', 'priority', 'due_date', 'assignee_id']),
+            'lists.cards.assignee:id,name',
+        ]);
     }
 
     private function createDefaultColumns(Project $project): void

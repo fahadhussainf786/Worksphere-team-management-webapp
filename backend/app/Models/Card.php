@@ -19,4 +19,10 @@ class Card extends Model
     }
 
     public function comments(): HasMany { return $this->hasMany(Comment::class); }
+
+    // The teammate this card is assigned to (may be empty).
+    public function assignee(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assignee_id');
+    }
 }

@@ -27,11 +27,14 @@ class User extends Authenticatable
     }
 
     // Check that this user is a member of a workspace; stop with 403 if not.
-    public function memberOf(Workspace $workspace): void
+    public function memberOf(Workspace|int $workspace): void
     {
+        // Accept a workspace or just its id, so callers that
+        // already know the id skip one extra database query.
+        $workspaceId = $workspace instanceof Workspace ? $workspace->id : $workspace;
         // Look for a membership row joining this user and this workspace.
         $isMember = $this->workspaceMemberships()
-            ->where('workspace_id', $workspace->id)
+            ->where('workspace_id', $workspaceId)
             ->exists();
 
         // If the row is missing, the user has no business here.

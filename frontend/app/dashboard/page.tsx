@@ -110,6 +110,7 @@ export default function DashboardPage() {
               key={w.id}
               href={`/workspace/${w.id}`}
               className="board-tile"
+              onMouseEnter={() => { api(`/workspaces/${w.id}/projects`).catch(() => {}); }}
             >
               {/* Trello-style color cover, no logo on the card. */}
               <div className="board-cover" style={{ background: coverGradient(w.name) }} />

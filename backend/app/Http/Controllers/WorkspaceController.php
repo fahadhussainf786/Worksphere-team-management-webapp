@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Workspace;
 use App\Models\Card;
+use App\Models\Project;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -11,33 +12,61 @@ use Illuminate\Support\Str;
 class WorkspaceController extends Controller
 {
     // List only the workspaces the logged-in user belongs to.
+    // Fast version: 4 queries total, no matter how many
+    // workspaces (before: 4 extra queries PER workspace, which
+    // is slow because each query waits its turn locally).
     public function index(Request $request): JsonResponse
     {
-        // Ask the user's memberships, and include the workspace and the role.
-        $workspaces = $request->user()
-            ->workspaceMemberships() // The user's membership rows.
-            ->with('workspace') // Load the workspace for each row.
-            ->get() // Run the query.
-            ->map(function ($membership) {
-                $workspace = $membership->workspace;
-                $projectIds = $workspace->projects()->pluck('id');
-                $tasks = Card::whereHas('list', fn ($query) => $query->whereIn('project_id', $projectIds));
-                return [
-                    'id' => $workspace->id,
-                    'name' => $workspace->name,
-                    'slug' => $workspace->slug,
-                    'role' => $membership->role,
-                    'stats' => [
-                        'projects' => $projectIds->count(),
-                        'tasks' => (clone $tasks)->count(),
-                        'open_tasks' => (clone $tasks)->where('status', '!=', 'completed')->count(),
-                        'completed_tasks' => (clone $tasks)->where('status', 'completed')->count(),
-                    ],
-                ];
-            });
+        // Query 1+2: my memberships and their workspaces.
+        $memberships = $request->user()
+            ->workspaceMemberships()
+            ->with('workspace:id,name,slug') // Only columns the UI uses.
+            ->get();
+        $workspaceIds = $memberships->pluck('workspace_id');
 
-        // Send the list back as JSON.
-        return response()->json(['workspaces' => $workspaces]);
+        // Query 3: project count for every workspace in one go.
+        $projectCounts = Project::whereIn('workspace_id', $workspaceIds)
+            ->selectRaw('workspace_id, COUNT(*) as total')
+            ->groupBy('workspace_id')
+            ->pluck('total', 'workspace_id');
+
+        // Query 4: card counts for every workspace in one go,
+        // split into completed vs total (open = total - completed).
+        $cardCounts = Card::query()
+            ->join('project_lists', 'project_lists.id', '=', 'cards.project_list_id')
+            ->join('projects', 'projects.id', '=', 'project_lists.project_id')
+            ->whereIn('projects.workspace_id', $workspaceIds)
+            ->selectRaw("projects.workspace_id, COUNT(*) as total, SUM(CASE WHEN cards.status = 'completed' THEN 1 ELSE 0 END) as completed")
+            ->groupBy('projects.workspace_id')
+            ->get()
+            ->keyBy('workspace_id');
+
+        // Build the same response shape as before, from memory.
+        $workspaces = $memberships->map(function ($membership) use ($projectCounts, $cardCounts) {
+            $workspace = $membership->workspace;
+            $cards = $cardCounts->get($workspace->id);
+            $total = (int) ($cards->total ?? 0);
+            $completed = (int) ($cards->completed ?? 0);
+            return [
+                'id' => $workspace->id,
+                'name' => $workspace->name,
+                'slug' => $workspace->slug,
+                'role' => $membership->role,
+                'stats' => [
+                    'projects' => (int) ($projectCounts[$workspace->id] ?? 0),
+                    'tasks' => $total,
+                    'open_tasks' => $total - $completed,
+                    'completed_tasks' => $completed,
+                ],
+            ];
+        });
+
+        // Include the user too, so the sidebar needs only this
+        // one call instead of /me + /workspaces on every page.
+        return response()->json([
+            'user' => $request->user()->only(['id', 'name', 'email']),
+            'workspaces' => $workspaces,
+        ]);
     }
 
     // Create a workspace and make the logged-in user its owner.
