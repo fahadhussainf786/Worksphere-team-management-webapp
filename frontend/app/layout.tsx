@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 // Portfolio fonts, self-hosted by next/font at build time (fast,
-// no layout shift): Inter for everything, Playfair italic for
-// small premium accent words in headings.
+// no layout shift). Font rule: Inter for all product UI,
+// Playfair italic only on marketing surfaces (landing hero
+// accent word, auth art panel).
 import { Inter, Playfair_Display } from "next/font/google";
 import MouseGlow from "@/components/MouseGlow";
 import "./globals.css";
@@ -10,12 +11,12 @@ import "./globals.css";
 // Exposed as the CSS variable --font-inter for globals.css.
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-inter",
   display: "swap",
 });
 
-// Playfair Display: italic only, premium headings + accents.
+// Playfair Display: italic only, marketing accents only.
 // Exposed as the CSS variable --font-playfair for globals.css.
 const playfair = Playfair_Display({
   subsets: ["latin"],
