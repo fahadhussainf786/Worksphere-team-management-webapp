@@ -72,7 +72,7 @@ export default function SubscriptionPage() {
     <p className="mt-3 text-sm text-sky-300">{message}</p>
     {/* Displays the current success or error message. */}
 
-    <div className="workspace-grid mt-8">{plans.map((plan) => <button key={plan.id} onClick={() => choose(plan.id)} className="workspace-card text-left"><span className="pill pill-teal">{plan.slug}</span><h2 className="mt-3 text-lg font-bold">{plan.name}</h2><p className="mt-1 text-xl font-extrabold">${plan.price_cents / 100}<span className="text-sm font-normal text-slate-300"> / month</span></p></button>)}</div>
+    <div className="workspace-grid page-section">{plans.map((plan) => <button key={plan.id} onClick={() => choose(plan.id)} className="workspace-card text-left"><span className="block w-full"><span className="pill pill-teal">{plan.slug}</span><h2 className="mt-3 text-lg font-bold leading-7">{plan.name}</h2><p className="mt-2 text-xl font-extrabold leading-7">${plan.price_cents / 100}<span className="text-sm font-normal text-slate-300"> / month</span></p></span></button>)}</div>
     {/* Shows every plan as a clickable subscription card. */}
 
   </main></div>;

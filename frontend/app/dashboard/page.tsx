@@ -79,13 +79,13 @@ export default function DashboardPage() {
 
         {/* Show the error if there is one. */}
         {error && (
-          <p className="mt-4 rounded-lg border border-sky-400/30 bg-blue-950/70 p-3 text-sm text-sky-100">
+          <p className="form-error">
             {error}
           </p>
         )}
 
         {/* Create form. */}
-        <form onSubmit={handleCreate} className="app-panel mt-6 flex max-w-xl gap-2 p-3">
+        <form onSubmit={handleCreate} className="app-panel create-form">
           {/* Name input. */}
           <input
             id="new-workspace" value={newName}
@@ -104,7 +104,7 @@ export default function DashboardPage() {
         </form>
 
         {/* Grid of workspace cards, each a link into that workspace. */}
-        <section className="mt-8"><div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Your spaces</p><h2 className="mt-1 text-xl font-bold">Workspaces</h2></div><span className="pill pill-teal">{workspaces.length} active</span></div><div className="workspace-grid">
+        <section className="page-section"><div className="section-head"><div><p className="eyebrow">Your spaces</p><h2 className="section-title">Workspaces</h2></div><span className="pill pill-teal">{workspaces.length} active</span></div><div className="workspace-grid">
           {workspaces.map((w) => (
             <Link
               key={w.id}
@@ -116,8 +116,8 @@ export default function DashboardPage() {
               <span className="card-row">
                 <ProjectTile name={w.name} />
                 <span className="min-w-0 flex-1">
-                  <h3 className="truncate text-base font-bold">{w.name}</h3>
-                  <p className="truncate text-xs text-slate-300">{w.slug}</p>
+                  <h3 className="card-title truncate">{w.name}</h3>
+                  <p className="card-meta truncate">{w.slug}</p>
                 </span>
                 {/* Role badge. */}
                 <span className="pill pill-amber shrink-0">{w.role}</span>
@@ -128,7 +128,7 @@ export default function DashboardPage() {
 
         {/* Friendly empty state. */}
         {workspaces.length === 0 && (
-          <p className="app-panel empty-state mt-6">
+          <p className="app-panel empty-state">
             You have no workspaces yet. Create one above to get started.
           </p>
         )}

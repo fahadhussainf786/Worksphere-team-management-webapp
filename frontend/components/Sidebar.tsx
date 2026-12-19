@@ -69,25 +69,25 @@ export default function Sidebar() {
 
       {/* Workspace list heading. */}
       <p className="rail-label">
-        Workspaces
+        Menu
       </p>
 
       {/* One row per workspace, each a link to that workspace. */}
-      <nav className="flex-1">
+      <nav className="rail-nav flex-1">
         <Link href="/dashboard" className={`rail-link ${pathname === "/dashboard" ? "rail-link-active" : ""}`}>
-          <span>⌂</span> Overview
+          <span className="rail-icon">⌂</span> Overview
         </Link>
         <Link href="/notifications" className={`rail-link ${pathname === "/notifications" ? "rail-link-active" : ""}`}>
-          <span>◌</span> Notifications
+          <span className="rail-icon">◌</span> Notifications
         </Link>
         <Link href="/subscription" className={`rail-link ${pathname === "/subscription" ? "rail-link-active" : ""}`}>
-          <span>◇</span> Subscription
+          <span className="rail-icon">◇</span> Subscription
         </Link>
         <Link href="/admin" className={`rail-link ${pathname === "/admin" ? "rail-link-active" : ""}`}>
-          <span>▦</span> Admin
+          <span className="rail-icon">▦</span> Admin
         </Link>
         <p className="rail-label">Your spaces</p>
-        {workspaces.length === 0 && <p className="px-2 text-sm text-slate-300">None yet</p>}
+        {workspaces.length === 0 && <p className="px-2 py-2 text-sm leading-5 text-slate-300">None yet</p>}
         {workspaces.map((w) => (
           <Link
             key={w.id}
@@ -95,9 +95,9 @@ export default function Sidebar() {
             className="rail-link"
           >
             {/* Workspace name. */}
-            <span className="text-sky-400">●</span><span className="truncate font-medium">{w.name}</span>
+            <span className="rail-icon text-sky-400">●</span><span className="truncate font-medium">{w.name}</span>
             {/* Your role in it. */}
-            <span className="ml-auto text-xs text-slate-500">
+            <span className="ml-auto pl-2 text-xs leading-5 text-slate-500">
               {w.role}
             </span>
           </Link>

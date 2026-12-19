@@ -70,13 +70,13 @@ function WorkspaceContent() {
 
         {/* Show the error if there is one. */}
         {error && (
-          <p className="mt-4 rounded-lg border border-sky-400/30 bg-blue-950/70 p-3 text-sm text-sky-100">
+          <p className="form-error">
             {error}
           </p>
         )}
 
         {/* Create form. */}
-        <form onSubmit={handleCreate} className="app-panel mt-6 flex max-w-xl gap-2 p-3">
+        <form onSubmit={handleCreate} className="app-panel create-form">
           {/* Name input. */}
           <input
             value={newName}
@@ -95,7 +95,7 @@ function WorkspaceContent() {
         </form>
 
         {/* Grid of project cards, each a link to the board. */}
-        <div className="workspace-grid mt-8">
+        <div className="workspace-grid page-section">
           {projects.map((p) => (
             <Link
               key={p.id}
@@ -107,9 +107,9 @@ function WorkspaceContent() {
               <span className="card-row">
                 <ProjectTile name={p.name} />
                 <span className="min-w-0 flex-1">
-                  <h3 className="truncate text-base font-bold">{p.name}</h3>
+                  <h3 className="card-title truncate">{p.name}</h3>
                   {/* Hint that it opens a board. */}
-                  <p className="text-xs text-slate-300">Open board →</p>
+                  <p className="card-meta">Open board →</p>
                 </span>
               </span>
             </Link>
@@ -118,7 +118,7 @@ function WorkspaceContent() {
 
         {/* Friendly empty state. */}
         {projects.length === 0 && (
-          <p className="app-panel empty-state mt-6">
+          <p className="app-panel empty-state">
             No projects yet. Create one above to get started.
           </p>
         )}

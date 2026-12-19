@@ -26,6 +26,13 @@
   --amber: #38bdf8;         /* sky blue for role badges (name kept) */
   --radius: 18px;
   --shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+  /* One spacing scale for the whole app: 4/8/12/16/20/24/32.
+     Every padding, gap and margin below uses these steps only,
+     so pages line up instead of drifting by a few pixels. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px;
+  /* Soft shadow for small cards (the big --shadow is for panels). */
+  --shadow-card: 0 8px 24px rgba(2, 6, 23, 0.35);
 }
 
 /* Tell Tailwind about our fonts and colors so utilities like
@@ -88,7 +95,16 @@ input:focus-visible, select:focus-visible {
     var(--bg);
 }
 /* Responsive page spacing. */
-.app-main { flex: 1; min-width: 0; padding: 36px clamp(20px, 5vw, 64px); }
+.app-main {
+  flex: 1; min-width: 0; width: 100%;
+  /* Cap the content width so cards do not stretch on wide screens. */
+  max-width: 1280px; margin-inline: auto;
+  padding: var(--s8) clamp(var(--s5), 4vw, 48px) 48px;
+}
+/* App-only type rhythm (landing keeps its own sizes). */
+.app-main .eyebrow { line-height: 16px; }
+.app-main .page-title { line-height: 1.2; }
+.app-main .page-subtitle { font-size: 14px; line-height: 1.55; }
 
 /* Small sky-blue label above page titles. */
 .eyebrow {
@@ -114,9 +130,17 @@ input:focus-visible, select:focus-visible {
 .page-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 560px; }
 /* Title row with an action button on the right. */
 .topbar {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 16px; margin-bottom: 30px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s4); margin-bottom: var(--s6); flex-wrap: wrap;
 }
+
+/* Section block: 32px above, heading row 16px above its grid. */
+.page-section { margin-top: var(--s8); }
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s4); margin-bottom: var(--s4);
+}
+.section-title { margin-top: var(--s1); font-size: 20px; line-height: 28px; font-weight: 700; }
 
 /* Glassy dark panel used for cards and forms everywhere. */
 .app-panel {
@@ -127,9 +151,13 @@ input:focus-visible, select:focus-visible {
   backdrop-filter: blur(8px);
 }
 
+/* Inside the app: 16px radius + soft shadow on every panel/card.
+   (Landing panels keep the larger marketing radius/shadow.) */
+.app-main .app-panel { border-radius: 16px; box-shadow: var(--shadow-card); }
+
 /* ---------- KPI stat cards (dashboard + admin) ---------- */
-.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
-.kpi-card { position: relative; overflow: hidden; padding: 16px; transition: transform .25s ease, border-color .25s ease; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin: 0 0 var(--s6); }
+.kpi-card { position: relative; overflow: hidden; height: 100%; padding: var(--s5); transition: transform .25s ease, border-color .25s ease; }
 .kpi-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
 /* Soft blue glow circle in the corner of each stat card. */
 .kpi-card::after {
@@ -137,9 +165,9 @@ input:focus-visible, select:focus-visible {
   width: 76px; height: 76px; border-radius: 50%;
   background: radial-gradient(circle, var(--accent-glow) 0, transparent 70%);
 }
-.kpi-label { color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.kpi-label { color: var(--faint); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 /* Stat number: Inter semibold, tabular so digits align. */
-.kpi-value { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; }
+.kpi-value { margin-top: var(--s2); font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -157,12 +185,28 @@ input:focus-visible, select:focus-visible {
 /* Quiet: glass outline button. */
 .btn-quiet { border: 1px solid var(--line-strong); background: rgba(255,255,255,.03); color: var(--ink); }
 .btn-quiet:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.07); transform: translateY(-2px); }
+/* App buttons + inputs share one 44px height, so a form row
+   (input + Create button) lines up exactly. */
+.app-main .btn { min-height: 44px; padding: 10px var(--s4); }
+.app-main .field { min-height: 44px; padding: 10px var(--s3); }
+/* Create form: one tidy bar, 8px inner padding and gap. */
+.create-form {
+  display: flex; gap: var(--s2); max-width: 576px;
+  padding: var(--s2);
+}
+/* Error banner: same rhythm on every page. */
+.form-error {
+  margin-bottom: var(--s4); border-radius: 12px; padding: var(--s3) var(--s4);
+  border: 1px solid rgba(56, 189, 248, 0.3); background: rgba(23, 37, 84, 0.7);
+  color: #e0f2fe; font-size: 14px; line-height: 20px;
+}
+
 /* Professional back button: glass pill with arrow + label.
    Used wherever a page links back to its parent. */
 .back-button {
-  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  display: inline-flex; align-items: center; gap: var(--s2); flex: none; min-height: 40px;
   border: 1px solid var(--line-strong); border-radius: 999px;
-  padding: 8px 14px 8px 11px; cursor: pointer;
+  padding: var(--s2) var(--s4) var(--s2) var(--s3); cursor: pointer;
   background: rgba(255,255,255,.05); color: var(--ink);
   font-size: 13px; font-weight: 700; letter-spacing: .01em;
   backdrop-filter: blur(8px);
@@ -220,7 +264,7 @@ input:focus-visible, select:focus-visible {
 /* ---------- Workspace / project cards ---------- */
 /* Compact tidy tiles: narrower columns so more fit per row
    (about 4 across on desktop), still responsive on mobile. */
-.workspace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.workspace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--s4); align-items: stretch; }
 .workspace-card {
   display: block; padding: 16px; border: 1px solid var(--line);
   border-radius: var(--radius); background: var(--panel);
@@ -233,8 +277,18 @@ input:focus-visible, select:focus-visible {
   background: var(--panel-strong);
   transform: translateY(-2px);
 }
-/* Horizontal card row: small tile left, title + meta right. */
-.card-row { display: flex; align-items: center; gap: 12px; }
+/* App cards: equal height per row, content centered as one row,
+   16px padding/radius, soft shadow (not the heavy panel shadow). */
+.app-main .workspace-card {
+  display: flex; align-items: center; height: 100%;
+  padding: var(--s4); border-radius: 16px; box-shadow: var(--shadow-card);
+}
+/* Horizontal card row: small tile left, title + meta right,
+   role pill pinned to the right edge on every card. */
+.card-row { display: flex; align-items: center; gap: var(--s3); width: 100%; min-width: 0; }
+/* Card text rhythm: 15/20 title, 13/18 muted meta, 4px between. */
+.card-title { font-size: 15px; line-height: 20px; font-weight: 600; }
+.card-meta { margin-top: var(--s1); font-size: 13px; line-height: 18px; color: var(--muted); }
 /* Premium project tile: blue gradient + orbit-ring detail,
    no alphabet. Gradient varies per project (Logo.tsx). */
 .project-tile {
@@ -247,7 +301,7 @@ input:focus-visible, select:focus-visible {
 /* Small rounded label (role, plan, counts). */
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
-  border-radius: 999px; padding: 4px 11px;
+  border-radius: 999px; padding: var(--s1) var(--s2); line-height: 16px;
   font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
   border: 1px solid var(--line-strong); color: var(--muted);
   background: rgba(255, 255, 255, 0.04);
@@ -257,56 +311,61 @@ input:focus-visible, select:focus-visible {
 /* Sky pill for roles (class name kept). */
 .pill-amber { color: var(--amber); border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.1); }
 /* Friendly empty-state panel. */
-.empty-state { padding: 28px; color: var(--muted); font-size: 14px; text-align: center; }
+.empty-state { margin-top: var(--s6); padding: var(--s8) var(--s6); color: var(--muted); font-size: 14px; text-align: center; }
 
 /* ---------- Sidebar rail ---------- */
 .side-rail {
-  width: 262px; flex: 0 0 262px; padding: 22px 14px;
+  width: 256px; flex: 0 0 256px; padding: var(--s6) var(--s4);
   background: linear-gradient(180deg, #071228 0%, #050b1e 100%);
   border-right: 1px solid var(--line); color: #c7d6f2;
 }
 /* Brand wordmark: Inter extrabold, like a product logo. */
 .brand { display: flex; align-items: center; gap: 11px; padding: 10px 12px 26px; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+/* Sidebar brand sits on the same 8px inset as the links. */
+.side-rail .brand { gap: var(--s3); padding: 0 var(--s2); margin-bottom: var(--s6); }
 /* Premium logo mark: sphere + orbit, soft blue glow. */
 .logo-mark { flex: none; filter: drop-shadow(0 6px 18px var(--accent-glow)); }
-.rail-label { padding: 18px 12px 7px; color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.rail-label { padding: var(--s6) var(--s2) var(--s2); line-height: 16px; color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.rail-nav { display: flex; flex-direction: column; gap: var(--s1); }
 .rail-link {
-  display: flex; align-items: center; gap: 10px; margin: 3px 0;
-  border-radius: 11px; padding: 10px 12px; color: #a9bcdd;
-  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: var(--s3);
+  min-height: 40px; border-radius: 12px; padding: var(--s2) var(--s3);
+  color: #a9bcdd; font-size: 13px; line-height: 20px; font-weight: 600;
 }
+/* Fixed 20px icon column so every label starts at the same x. */
+.rail-icon { flex: none; width: 20px; text-align: center; font-size: 14px; line-height: 20px; }
 .rail-link:hover { background: rgba(255, 255, 255, 0.06); color: #fff; transform: translateX(2px); }
 /* Active page: soft blue surface + blue edge bar. */
 .rail-link-active { background: rgba(37, 99, 235, 0.18); color: #fff; box-shadow: inset 3px 0 var(--accent); }
-.rail-user { margin-top: auto; border-top: 1px solid var(--line); padding: 18px 10px 4px; }
+.rail-user { margin-top: auto; border-top: 1px solid var(--line); padding: var(--s4) var(--s2) 0; }
 .avatar {
-  display: grid; place-items: center; width: 36px; height: 36px;
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none;
   border-radius: 12px; font-weight: 800; color: #fff;
   background: radial-gradient(120% 120% at 20% 15%, #38bdf8 0%, #2563eb 45%, #0a2a66 100%);
   border: 1px solid var(--line-strong);
 }
 
 /* ---------- Kanban board pieces ---------- */
-.board-wrap { overflow-x: auto; padding-bottom: 20px; }
-.board-grid { display: flex; align-items: flex-start; gap: 16px; min-width: max-content; }
+.board-wrap { overflow-x: auto; padding-bottom: var(--s6); }
+.board-grid { display: flex; align-items: flex-start; gap: var(--s4); min-width: max-content; }
 .board-column {
-  width: 285px; min-height: 340px; padding: 13px;
+  width: 288px; min-height: 340px; padding: var(--s3);
   border: 1px solid var(--line); border-radius: var(--radius);
   background: rgba(5, 11, 30, 0.62); backdrop-filter: blur(10px);
 }
 .task-card {
-  margin-top: 10px; border: 1px solid var(--line); border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06); padding: 14px; color: var(--ink);
+  margin-top: var(--s2); border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06); padding: var(--s3); color: var(--ink);
   box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45); cursor: grab;
   transition: transform .2s ease, border-color .2s ease, background .2s ease;
 }
 .task-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.5); background: rgba(255, 255, 255, 0.09); }
 
 /* Compact board tabs. */
-.tab-row { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.tab-row { display: flex; gap: var(--s1); border-bottom: 1px solid var(--line); margin-bottom: var(--s6); }
 .tab {
   border: 0; border-bottom: 2px solid transparent; background: transparent;
-  padding: 10px 14px; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+  padding: var(--s3) var(--s4); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
 }
 .tab:hover, .tab-active { border-color: var(--accent); color: var(--ink); }
 
@@ -373,8 +432,9 @@ body:has(.landing-glow) .mouse-glow { display: none; }
 /* ---------- Responsive ---------- */
 /* Collapse the rail into a mobile navigation row. */
 @media (max-width: 800px) {
-  .side-rail { width: 100%; flex-basis: auto; padding: 10px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .side-rail nav { display: flex; overflow-x: auto; gap: 4px; }
+  .side-rail { width: 100%; flex-basis: auto; padding: var(--s4); border-right: 0; border-bottom: 1px solid var(--line); }
+  .side-rail nav { flex-direction: row; overflow-x: auto; gap: var(--s1); }
+  .side-rail .brand { margin-bottom: var(--s4); }
   .rail-label, .rail-user p, .rail-user button { display: none; }
   .rail-user { border: 0; padding: 0; }
   .app-shell { display: block; }
