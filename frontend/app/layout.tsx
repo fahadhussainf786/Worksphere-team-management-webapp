@@ -30,6 +30,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "WorkSphere | Team work, clearly organized",
   description: "A calm project and task workspace for modern teams.",
+  icons: { icon: "/icon.svg" },
 };
 
 // Wrap every route with the shared HTML, fonts and CSS.

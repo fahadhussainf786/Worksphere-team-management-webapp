@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { api } from "@/lib/api";
+import { ProjectTile } from "@/components/Logo";
 
 // One project (board) as the API returns it.
 type Project = { id: number; name: string; workspace_id: number };
@@ -102,7 +103,7 @@ function WorkspaceContent() {
               className="workspace-card"
             >
               {/* Project name. */}
-              <span className="workspace-mark">{p.name.slice(0, 1).toUpperCase()}</span><h3 className="mt-4 text-lg font-bold">{p.name}</h3>
+              <ProjectTile name={p.name} /><h3 className="mt-4 text-lg font-bold">{p.name}</h3>
               {/* Hint that it opens a board. */}
               <p className="mt-1 text-sm text-slate-300">Open board →</p>
             </Link>

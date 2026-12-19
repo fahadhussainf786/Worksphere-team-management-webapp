@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import { api } from "@/lib/api";
+import { ProjectTile } from "@/components/Logo";
 
 // The shape of one workspace in the list.
 type Workspace = { id: number; name: string; slug: string; role: string; stats?: Stats };
@@ -111,7 +112,7 @@ export default function DashboardPage() {
               className="workspace-card"
             >
               {/* Card title. */}
-              <span className="workspace-mark">{w.name.slice(0, 1).toUpperCase()}</span><h3 className="mt-4 text-lg font-bold">{w.name}</h3><p className="mt-1 text-sm text-slate-300">{w.slug}</p>
+              <ProjectTile name={w.name} /><h3 className="mt-4 text-lg font-bold">{w.name}</h3><p className="mt-1 text-sm text-slate-300">{w.slug}</p>
               {/* Role badge. */}
               <span className="pill pill-amber mt-4">
                 {w.role}

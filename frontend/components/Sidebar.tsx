@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { Logo } from "@/components/Logo";
 
 // The shape of the user object the API returns.
 export type User = { id: number; name: string; email: string };
@@ -60,7 +61,7 @@ export default function Sidebar() {
     <aside className="side-rail flex min-h-screen flex-col">
       {/* Brand, links back to the dashboard. */}
       <Link href="/dashboard" className="brand">
-        <span className="brand-badge">W</span> WorkSphere
+        <Logo size={36} /> WorkSphere
       </Link>
 
       {/* Workspace list heading. */}
