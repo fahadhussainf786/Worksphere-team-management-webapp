@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 // no layout shift): Inter for everything, Playfair italic for
 // small premium accent words in headings.
 import { Inter, Playfair_Display } from "next/font/google";
+import MouseGlow from "@/components/MouseGlow";
 import "./globals.css";
 
 // Inter: clean grotesque sans, same weights as the portfolio.
@@ -36,7 +37,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   // to every page; globals.css picks them up from there.
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable}`}>{children}</body>
+      <body className={`${inter.variable} ${playfair.variable}`}>
+        {/* Blue glow that follows the mouse, behind all pages. */}
+        <MouseGlow />
+        {children}
+      </body>
     </html>
   );
 }

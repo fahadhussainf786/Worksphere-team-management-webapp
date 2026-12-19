@@ -331,6 +331,7 @@ input:focus-visible, select:focus-visible {
     transition-duration: .01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .mouse-glow { display: none; }
 }
 
 /* Project board title: premium Playfair italic. */
@@ -338,3 +339,20 @@ input:focus-visible, select:focus-visible {
   font-family: var(--font-playfair), Georgia, serif;
   font-style: italic; font-weight: 600; letter-spacing: -.01em;
 }
+
+/* ---------- Mouse-move background glow ---------- */
+/* Fixed layer behind the content. The blue radial gradient is
+   centred on --mouse-x/--mouse-y, which the MouseGlow
+   component updates as the cursor moves. pointer-events: none
+   means it never blocks clicks. */
+.mouse-glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(
+    620px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+    rgba(56, 189, 248, 0.14) 0,
+    rgba(37, 99, 235, 0.08) 35%,
+    transparent 65%
+  );
+}
+/* Keep page content above the glow layer. */
+.app-shell, .auth-shell { position: relative; z-index: 1; }
