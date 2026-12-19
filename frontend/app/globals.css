@@ -306,14 +306,46 @@ input:focus-visible, select:focus-visible {
    Reveal component when it scrolls into view) animates it in. */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
-/* Landing aurora canvas: fixed behind the landing content.
-   The component draws at quarter resolution; CSS stretches it
-   across the whole screen. It never blocks clicks or text. */
-.landing-aurora {
+/* ---------- Landing background: restraint ----------
+   Premium like the portfolio hero: deep navy-black base, one
+   soft glow, huge type, empty space. No particles, blobs or
+   grid — decoration is what made the old aurora look AI-made. */
+/* Landing shell: darker and quieter than the app shell. */
+.landing-shell {
+  background:
+    radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.10) 0, transparent 55%),
+    #040a1c;
+}
+/* Fixed layer behind the landing content; never blocks clicks. */
+.landing-glow {
   position: fixed; inset: 0; z-index: 0;
-  display: block;
-  width: 100vw; height: 100vh; height: 100dvh;
-  pointer-events: none;
+  overflow: hidden; pointer-events: none;
+}
+/* The one glow: a large, very faint blue radial behind the
+   hero. The LandingGlow component drifts it a few dozen
+   pixels toward the mouse with heavy lag. */
+.landing-glow-orb {
+  position: absolute; left: 50%; top: -340px;
+  width: 960px; height: 960px; margin-left: -480px;
+  background: radial-gradient(circle,
+    rgba(37, 99, 235, 0.16) 0,
+    rgba(56, 189, 248, 0.06) 42%,
+    transparent 68%);
+  will-change: transform;
+}
+/* Whisper of film grain for texture (about 3% opacity). */
+.landing-glow::before {
+  content: ""; position: absolute; inset: 0; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Landing has its own single glow, so the app cursor glow
+   (MouseGlow, mounted in the layout) stays off there. */
+body:has(.landing-glow) .mouse-glow { display: none; }
+/* Subtle vignette: edges fall off into darkness. */
+.landing-glow::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 42%,
+    transparent 55%, rgba(2, 4, 12, 0.55) 100%);
 }
 
 /* ---------- Responsive ---------- */

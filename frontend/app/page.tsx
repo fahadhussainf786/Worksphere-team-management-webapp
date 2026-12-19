@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import ExploreLiveProjectButton from "@/components/ExploreLiveProjectButton";
-import LandingAurora from "@/components/LandingAurora";
+import LandingGlow from "@/components/LandingGlow";
 import { Logo } from "@/components/Logo";
 import Reveal from "@/components/Reveal";
 
@@ -41,9 +41,10 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="app-shell">
-      {/* Mouse-reactive aurora behind the whole landing page. */}
-      <LandingAurora />
+    <div className="app-shell landing-shell">
+      {/* One soft glow behind the hero, drifting slowly with
+          the mouse. Restraint is the premium look here. */}
+      <LandingGlow />
       <main className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16">
         {/* Top bar: brand on the left, account links on the right. */}
         <header className="flex items-center justify-between">
