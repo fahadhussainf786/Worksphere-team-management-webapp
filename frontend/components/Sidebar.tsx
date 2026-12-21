@@ -14,9 +14,7 @@ export type Workspace = { id: number; name: string; slug: string; role: string }
 
 // The left sidebar shown on every logged-in page.
 export default function Sidebar() {
-  // Keep the logged-in user here.
   const [user, setUser] = useState<User | null>(null);
-  // Keep the user's workspaces here.
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   // Used to move the user to another page.
   const router = useRouter();
@@ -25,10 +23,23 @@ export default function Sidebar() {
   // Load the user and their workspaces once when the sidebar opens.
   useEffect(() => {
     // If there is no token, send the user to the login page.
-    if (!localStorage.getItem("token")) {
+    const token = localStorage.getItem("token");
+    if (!token) {
       router.push("/login");
       return;
     }
+
+    // Show the saved sidebar copy at once, so the Admin link does
+    // not disappear while the API answers. The copy is tied to
+    // this token, so another user's copy is never shown. Reading
+    // it here (after mount) also avoids a hydration mismatch.
+    try {
+      const cached = JSON.parse(sessionStorage.getItem("sidebar-cache") || "null");
+      if (cached?.token === token) {
+        setUser(cached.user);
+        setWorkspaces(cached.workspaces);
+      }
+    } catch { /* Bad saved copy: ignore it, API below fills in. */ }
 
     // One call for user + workspaces (the API includes the user
     // in /workspaces). Before this was /me + /workspaces on every
@@ -40,10 +51,13 @@ export default function Sidebar() {
         setUser(list.user);
         // Save the workspace list.
         setWorkspaces(list.workspaces);
+        // Keep a copy for instant sidebar on the next page.
+        sessionStorage.setItem("sidebar-cache", JSON.stringify({ ...list, token }));
       })
       // If the token is bad, forget it and go to login.
       .catch(() => {
         localStorage.removeItem("token");
+        sessionStorage.removeItem("sidebar-cache");
         router.push("/login");
       });
   }, [router]);
@@ -58,11 +72,12 @@ export default function Sidebar() {
     }
     // Forget the token and go to the login page.
     localStorage.removeItem("token");
+    sessionStorage.removeItem("sidebar-cache");
     router.push("/login");
   }
 
   return (
-    <aside className="side-rail flex min-h-screen flex-col">
+    <aside className="side-rail flex flex-col">
       {/* Brand, links back to the dashboard. */}
       <Link href="/dashboard" className="brand">
         <Logo size={36} /> WorkSphere

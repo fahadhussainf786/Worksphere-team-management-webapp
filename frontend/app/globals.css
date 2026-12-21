@@ -342,7 +342,11 @@ input:focus-visible, select:focus-visible {
 /* ---------- Sidebar rail ---------- */
 .side-rail {
   width: 256px; flex: 0 0 256px; padding: var(--s6) var(--s4);
-  position: relative; isolation: isolate;
+  /* Stick to the screen: bottom user box never moves with page height.
+     Only the middle nav scrolls, so theme + user box stay fixed. */
+  position: sticky; top: 0; align-self: flex-start;
+  height: 100vh; overflow: hidden;
+  isolation: isolate;
   background: linear-gradient(180deg, #071228 0%, #050b1e 100%);
   border-right: 1px solid var(--line); color: #c7d6f2;
 }
@@ -376,7 +380,7 @@ body:has(.side-rail) .mouse-glow { display: none; }
 /* Premium logo mark: sphere + orbit, soft blue glow. */
 .logo-mark { flex: none; filter: drop-shadow(0 6px 18px var(--accent-glow)); }
 .rail-label { padding: var(--s6) var(--s2) var(--s2); line-height: 16px; color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-.rail-nav { display: flex; flex-direction: column; gap: var(--s1); }
+.rail-nav { display: flex; flex-direction: column; gap: var(--s1); min-height: 0; overflow-y: auto; }
 .rail-link {
   display: flex; align-items: center; gap: var(--s3);
   min-height: 40px; border-radius: 12px; padding: var(--s2) var(--s3);
@@ -487,8 +491,8 @@ body:has(.landing-glow) .mouse-glow { display: none; }
 }
 /* Collapse the rail into a mobile navigation row. */
 @media (max-width: 800px) {
-  .side-rail { width: 100%; flex-basis: auto; min-height: 0; padding: var(--s4); border-right: 0; border-bottom: 1px solid var(--line); }
-  .side-rail nav { flex-direction: row; overflow-x: auto; gap: var(--s1); }
+  .side-rail { width: 100%; flex-basis: auto; min-height: 0; padding: var(--s4); border-right: 0; border-bottom: 1px solid var(--line); position: static; height: auto; overflow: visible; }
+  .side-rail nav { flex-direction: row; overflow-x: auto; overflow-y: visible; gap: var(--s1); }
   .side-rail nav > * { flex: none; }
   .side-rail .brand { margin-bottom: var(--s4); }
   /* No hover glow on mobile: sidebar is a top row there. */
@@ -536,3 +540,41 @@ body:has(.landing-glow) .mouse-glow { display: none; }
 }
 /* Keep page content above the glow layer. */
 .app-shell, .auth-shell { position: relative; z-index: 1; }
+
+/* ---------- Light mode: sidebar + board ---------- */
+/* Sidebar paint was fixed navy; in light mode it turns white-blue
+   and every text colour flips dark so all text stays visible. */
+[data-theme="light"] .side-rail {
+  background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
+  color: var(--ink);
+}
+[data-theme="light"] .rail-link { color: var(--muted); }
+[data-theme="light"] .rail-link:hover { background: rgba(37, 99, 235, 0.08); color: var(--ink); }
+[data-theme="light"] .rail-link-active { background: rgba(37, 99, 235, 0.12); color: var(--ink); }
+[data-theme="light"] .side-rail .text-white { color: var(--ink); }
+[data-theme="light"] .side-rail .text-slate-300 { color: var(--muted); }
+[data-theme="light"] .side-rail .btn-quiet { color: var(--ink); border-color: var(--line-strong); background: rgba(37, 99, 235, 0.05); }
+[data-theme="light"] .side-rail .btn-quiet:hover { color: var(--ink); background: rgba(37, 99, 235, 0.10); }
+/* Board was fixed dark; in light mode overlay turns white,
+   columns/cards turn white glass, text turns dark. */
+[data-theme="light"] .board-shell { background: var(--bg); color: var(--ink); }
+[data-theme="light"] .board-overlay { background: rgba(255, 255, 255, 0.62); }
+[data-theme="light"] .board-shell header,
+[data-theme="light"] .board-shell footer { background: rgba(255, 255, 255, 0.72); border-color: var(--line); color: var(--muted); }
+[data-theme="light"] .board-shell .text-white,
+[data-theme="light"] .board-shell .text-white\/60,
+[data-theme="light"] .board-shell .text-white\/75 { color: var(--ink); }
+[data-theme="light"] .board-column { background: rgba(255, 255, 255, 0.78); border-color: var(--line); color: var(--ink); box-shadow: 0 18px 40px rgba(10, 23, 48, 0.12); }
+[data-theme="light"] .board-card { background: #ffffff; border-color: var(--line); color: var(--ink); }
+[data-theme="light"] .board-shell .text-slate-300 { color: var(--muted); }
+[data-theme="light"] .board-shell input { color: var(--ink); }
+/* Light mode, remaining pale text/borders inside the app:
+   slate-300/400 was made for dark panels and nearly vanishes
+   on white (subscription price, admin workspace, loading). */
+[data-theme="light"] .app-shell .text-slate-300,
+[data-theme="light"] .app-shell .text-slate-400 { color: var(--muted); }
+[data-theme="light"] .rail-user button:hover { color: var(--ink); }
+[data-theme="light"] .board-shell .bg-white\/10 { background: rgba(37, 99, 235, 0.08); }
+[data-theme="light"] .board-shell .border-white\/10,
+[data-theme="light"] .board-shell .border-white\/15 { border-color: var(--line); }
+[data-theme="light"] .app-shell .text-sky-300 { color: #0369a1; }
