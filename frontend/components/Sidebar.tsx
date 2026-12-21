@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { Logo } from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // The shape of the user object the API returns.
 export type User = { id: number; name: string; email: string };
@@ -46,6 +47,8 @@ export default function Sidebar() {
         router.push("/login");
       });
   }, [router]);
+  
+  <ThemeToggle />
 
   // Runs when the logout button is clicked.
   async function handleLogout() {

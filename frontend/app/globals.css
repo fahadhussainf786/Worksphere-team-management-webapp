@@ -10,6 +10,7 @@
    Italic serif inside the dashboard reads decorative, not pro.
    ============================================================ */
 :root {
+  /* dark mode values stored
   /* Core palette (premium blue values). */
   --bg: #050b1e;            /* deep navy page background */
   --bg-soft: #0a1730;       /* lifted navy for panels */
@@ -33,6 +34,19 @@
   --s5: 20px; --s6: 24px; --s8: 32px;
   /* Soft shadow for small cards (the big --shadow is for panels). */
   --shadow-card: 0 8px 24px rgba(2, 6, 23, 0.35);
+}
+[data-theme="light"] {
+    --bg: #f4f7ff;
+  --bg-soft: #ffffff;
+  --panel: rgba(37, 99, 235, 0.05);
+  --panel-strong: rgba(37, 99, 235, 0.10);
+  --ink: #0a1730;
+  --muted: #46587a;
+  --faint: #6b7fa3;
+  --line: rgba(37, 99, 235, 0.16);
+  --line-strong: rgba(37, 99, 235, 0.30);
+  --shadow: 0 24px 60px rgba(10, 23, 48, 0.14);
+  --shadow-card: 0 8px 24px rgba(10, 23, 48, 0.10);
 }
 
 /* Tell Tailwind about our fonts and colors so utilities like
@@ -62,7 +76,7 @@ body {
 /* Headings: tight, heavy, portfolio-style. */
 h1, h2, h3 { letter-spacing: -0.02em; }
 
-/* Serif italic accent word — marketing only (landing hero). */
+/* Serif italic accent word. */
 .serif-accent {
   font-family: var(--font-playfair), Georgia, serif;
   font-style: italic;
@@ -491,7 +505,6 @@ body:has(.landing-glow) .mouse-glow { display: none; }
 }
 
 /* Project board title: Inter extrabold (size from markup). */
-.board-title { font-weight: 800; letter-spacing: -.02em; }
 
 /* ---------- Mouse-move background glow ---------- */
 /* Fixed layer behind the content. The blue radial gradient is

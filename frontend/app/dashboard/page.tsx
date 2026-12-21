@@ -61,11 +61,15 @@ export default function DashboardPage() {
   return (
     <div className="app-shell flex">
       {/* Left sidebar, shared with the other pages. */}
-      <Sidebar />
-
+      <Sidebar/>
+    
       {/* Main area: create form and workspace cards. */}
       <main className="app-main fade-up">
-        <header className="topbar"><div><p className="eyebrow">Today in WorkSphere</p><h1 className="page-title">Your command center</h1><p className="page-subtitle">A clear view of the teams and work moving forward.</p></div><button className="btn btn-primary" onClick={() => document.querySelector<HTMLInputElement>("#new-workspace")?.focus()}>+ New workspace</button></header>
+        <header className="topbar"><div><p className="eyebrow">Today in WorkSphere</p>
+        <h1 className="page-title">Your command center</h1>
+        <p className="page-subtitle">A clear view of the teams and work moving forward.</p>
+        </div> 
+       <button className="btn btn-primary" onClick={() => document.querySelector<HTMLInputElement>("#new-workspace")?.focus()}>+ New workspace</button></header>
 
         {stats && (
           <div className="kpi-grid">
@@ -104,7 +108,7 @@ export default function DashboardPage() {
         </form>
 
         {/* Grid of workspace cards, each a link into that workspace. */}
-        <section className="page-section"><div className="section-head"><p className="eyebrow">Your spaces</p><div className="section-title-row"><h2 className="section-title">Workspaces</h2><span className="pill pill-teal">{workspaces.length} active</span></div></div><div className="workspace-grid">
+        <section className="page-section"><div className="section-head"><p className="e">Your spaces</p><div className="section-title-row"><h2 className="section-title">Workspaces</h2><span className="pill pill-teal">{workspaces.length} active</span></div></div><div className="workspace-grid">
           {workspaces.map((w) => (
             <Link
               key={w.id}
