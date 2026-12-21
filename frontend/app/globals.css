@@ -341,19 +341,27 @@ input:focus-visible, select:focus-visible {
   background: linear-gradient(180deg, #071228 0%, #050b1e 100%);
   border-right: 1px solid var(--line); color: #c7d6f2;
 }
+/* Glow only on the sidebar: hide the full-page glow layer
+   on app pages. MouseGlow still tracks the mouse, so the
+   sidebar glow below keeps following it. */
+body:has(.side-rail) .mouse-glow { display: none; }
 /* Sidebar mouse glow: fixed layer over the sidebar column
    only, above its background, below its content. It follows
-   the same --mouse-x/--mouse-y as the page glow. */
+   the same --mouse-x/--mouse-y as the page glow, and it is
+   invisible until the mouse is actually over the sidebar. */
 .side-rail::before {
   content: ""; position: fixed; top: 0; bottom: 0; left: 0;
   width: 256px; z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity .25s ease;
   background: radial-gradient(
-    420px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
-    rgba(56, 189, 248, 0.16) 0,
-    rgba(37, 99, 235, 0.08) 35%,
+    340px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+    rgba(56, 189, 248, 0.08) 0,
+    rgba(37, 99, 235, 0.04) 35%,
     transparent 65%
   );
 }
+/* Show the sidebar glow only while hovering the sidebar. */
+.side-rail:hover::before { opacity: 1; }
 /* Logo, links and user box stay above the glow. */
 .side-rail > * { position: relative; z-index: 1; }
 /* Brand wordmark: Playfair italic, matching the hero accent. */
