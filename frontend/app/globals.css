@@ -320,11 +320,25 @@ input:focus-visible, select:focus-visible {
 /* ---------- Sidebar rail ---------- */
 .side-rail {
   width: 256px; flex: 0 0 256px; padding: var(--s6) var(--s4);
-  background: linear-gradient(180deg, rgba(7, 18, 40, 0.82) 0%, rgba(5, 11, 30, 0.88) 100%);
-  /* Slightly see-through, so the mouse glow shows on
-     the full sidebar, not only inside a project. */
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, #071228 0%, #050b1e 100%);
   border-right: 1px solid var(--line); color: #c7d6f2;
 }
+/* Sidebar mouse glow: fixed layer over the sidebar column
+   only, above its background, below its content. It follows
+   the same --mouse-x/--mouse-y as the page glow. */
+.side-rail::before {
+  content: ""; position: fixed; top: 0; bottom: 0; left: 0;
+  width: 256px; z-index: 0; pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+    rgba(56, 189, 248, 0.16) 0,
+    rgba(37, 99, 235, 0.08) 35%,
+    transparent 65%
+  );
+}
+/* Logo, links and user box stay above the glow. */
+.side-rail > * { position: relative; z-index: 1; }
 /* Brand wordmark: Inter extrabold, like a product logo. */
 .brand { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3) var(--s6); color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 /* Sidebar brand sits on the same 8px inset as the links. */
@@ -447,6 +461,8 @@ body:has(.landing-glow) .mouse-glow { display: none; }
   .side-rail nav { flex-direction: row; overflow-x: auto; gap: var(--s1); }
   .side-rail nav > * { flex: none; }
   .side-rail .brand { margin-bottom: var(--s4); }
+  /* No hover glow on mobile: sidebar is a top row there. */
+  .side-rail::before { display: none; }
   /* Hide labels/name on mobile, but keep Log out reachable. */
   .rail-label, .rail-user p { display: none; }
   .rail-user { border: 0; padding: 0; }
@@ -468,7 +484,7 @@ body:has(.landing-glow) .mouse-glow { display: none; }
     transition-duration: .01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .mouse-glow { display: none; }
+  .mouse-glow, .side-rail::before { display: none; }
 }
 
 /* Project board title: Inter extrabold (size from markup). */
