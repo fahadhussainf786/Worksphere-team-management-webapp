@@ -29,7 +29,7 @@ export default function NotificationsPage() {
     <p className="eyebrow">Stay in the loop</p><h1 className="page-title">Notifications</h1><p className="page-subtitle">Small updates from the work your team is moving.</p>
     {loaded && items.length === 0
       ? <p className="app-panel empty-state">No notifications yet. Updates from your team will appear here.</p>
-      : <div className="app-panel page-section space-y-2 p-2">{items.map((item) => <button key={item.id} onClick={() => markRead(item.id)} className="flex w-full items-start justify-between gap-3 rounded-xl border border-transparent p-4 text-left text-sm leading-5 hover:border-white/15 hover:bg-white/5">
+      : <div className="app-panel page-section space-y-2 p-2">{items.map((item) => <button key={item.id} onClick={() => markRead(item.id)} className="flex w-full items-start justify-between gap-3 rounded-xl border border-transparent p-4 text-left text-sm leading-5 hover:border-[var(--line-strong)] hover:bg-[var(--panel)]">
       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.message}</span>{!item.read_at && <span className="shrink-0 whitespace-nowrap text-xs font-bold leading-5 text-sky-300">Unread</span>}
     </button>)}</div>}
   </main></div>;

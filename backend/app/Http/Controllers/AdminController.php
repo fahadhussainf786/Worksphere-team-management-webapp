@@ -18,7 +18,7 @@ class AdminController extends Controller
         // Normal members are blocked here, even if they open /admin directly.
         $memberships = $user->workspaceMemberships()
             ->whereIn('role', ['owner', 'admin'])
-            ->with('workspace')
+            ->with(['workspace' => fn ($query) => $query->withCount(['projects', 'memberships'])])
             ->get();
         abort_unless($user->is_super_admin || $memberships->isNotEmpty(), 403, 'Admin access only.');
         $workspaceIds = $memberships->pluck('workspace_id');
@@ -49,8 +49,8 @@ class AdminController extends Controller
                 'id' => $membership->workspace->id,
                 'name' => $membership->workspace->name,
                 'role' => $membership->role,
-                'projects' => $membership->workspace->projects()->count(),
-                'members' => $membership->workspace->memberships()->count(),
+                'projects' => $membership->workspace->projects_count,
+                'members' => $membership->workspace->memberships_count,
             ]),
         ]);
     }
