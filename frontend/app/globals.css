@@ -199,6 +199,11 @@ input:focus-visible, select:focus-visible {
 /* Quiet: glass outline button. */
 .btn-quiet { border: 1px solid var(--line-strong); background: rgba(255,255,255,.03); color: var(--ink); }
 .btn-quiet:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.07); transform: translateY(-2px); }
+/* Sidebar stays dark navy in both modes, so its theme button
+   keeps light text. Without this, light mode turns the text
+   dark navy on dark navy and the button disappears. */
+.side-rail .btn-quiet { color: #e8eefc; border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.05); }
+.side-rail .btn-quiet:hover { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.09); }
 /* App buttons + inputs share one 44px height, so a form row
    (input + Create button) lines up exactly. */
 .app-main .btn { min-height: 44px; padding: 10px var(--s4); }
