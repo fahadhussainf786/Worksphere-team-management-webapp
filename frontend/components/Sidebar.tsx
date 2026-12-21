@@ -47,8 +47,6 @@ export default function Sidebar() {
         router.push("/login");
       });
   }, [router]);
-  
-  <ThemeToggle />
 
   // Runs when the logout button is clicked.
   async function handleLogout() {
@@ -106,6 +104,9 @@ export default function Sidebar() {
           </Link>
         ))}
       </nav>
+
+      {/* Dark/light mode button, above the user box. */}
+      <div className="px-3 pb-2"><ThemeToggle /></div>
 
       {/* Logged-in user and logout at the bottom. */}
       <div className="rail-user flex items-center gap-3">
