@@ -70,6 +70,9 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   letter-spacing: -0.01em;
   color: var(--accent-soft);
 }
+/* Landing hero headline: whole line in Playfair italic,
+   with the last word kept sky blue by .serif-accent. */
+.serif-headline { font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
 
 /* Make buttons, links, and controls move smoothly. */
 button, a {
@@ -339,8 +342,8 @@ input:focus-visible, select:focus-visible {
 }
 /* Logo, links and user box stay above the glow. */
 .side-rail > * { position: relative; z-index: 1; }
-/* Brand wordmark: Inter extrabold, like a product logo. */
-.brand { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3) var(--s6); color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+/* Brand wordmark: Playfair italic, matching the hero accent. */
+.brand { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3) var(--s6); color: var(--ink); font-family: var(--font-playfair), Georgia, serif; font-style: italic; font-size: 21px; font-weight: 600; letter-spacing: 0; }
 /* Sidebar brand sits on the same 8px inset as the links. */
 .side-rail .brand { gap: var(--s3); padding: 0 var(--s2); margin-bottom: var(--s6); }
 /* Premium logo mark: sphere + orbit, soft blue glow. */

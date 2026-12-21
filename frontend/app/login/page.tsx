@@ -101,7 +101,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="auth-shell">
-      <aside className="auth-art"><Logo size={44} /><p className="eyebrow text-sky-400" style={{ marginTop: 16 }}>WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
+      <aside className="auth-art"><Logo size={44} /><p className="brand" style={{ padding: 0, marginTop: 16 }}>WorkSphere</p><h1>Make work feel lighter.</h1><p>Bring projects, tasks, and teams into one calm command center.</p></aside><div className="auth-form-wrap">
       <Suspense fallback={<main className="w-full max-w-sm p-6 text-sm text-slate-300">Loading…</main>}>
         <LoginForm />
       </Suspense></div>

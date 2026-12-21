@@ -38,7 +38,7 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-shell">
-      <aside className="auth-art"><Logo size={44} /><p className="eyebrow text-sky-400" style={{ marginTop: 16 }}>WorkSphere</p><h1>Build momentum together.</h1><p>Start a shared space where every task has a home and every team member knows what matters.</p></aside><div className="auth-form-wrap"><main className="auth-card app-panel">
+      <aside className="auth-art"><Logo size={44} /><p className="brand" style={{ padding: 0, marginTop: 16 }}>WorkSphere</p><h1>Build momentum together.</h1><p>Start a shared space where every task has a home and every team member knows what matters.</p></aside><div className="auth-form-wrap"><main className="auth-card app-panel">
         <p className="eyebrow">Start here</p><h1 className="page-title text-3xl">Create account</h1>
 
         {/* Show the error if there is one. */}

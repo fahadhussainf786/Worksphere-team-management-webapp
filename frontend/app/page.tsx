@@ -63,7 +63,7 @@ export default function Home() {
         {/* Hero: headline, one-line pitch, and the way in. */}
         <section className="mt-24 max-w-3xl">
           <p className="eyebrow fade-up">Project &amp; task management</p>
-          <h1 className="page-title fade-up d1" style={{ fontSize: "clamp(48px, 8vw, 88px)", lineHeight: 0.98 }}>
+          <h1 className="page-title serif-headline fade-up d1" style={{ fontSize: "clamp(48px, 8vw, 88px)", lineHeight: 0.98 }}>
             Make work feel <span className="serif-accent">lighter.</span>
           </h1>
           <p className="page-subtitle fade-up d2" style={{ fontSize: 17, lineHeight: 1.7 }}>
