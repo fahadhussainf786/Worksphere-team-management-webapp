@@ -109,7 +109,7 @@ export default function Sidebar() {
       </nav>
 
       {/* Dark/light mode button, above the user box. */}
-      <div className="px-3 pb-2"><ThemeToggle /></div>
+      <div className="pb-2"><ThemeToggle /></div>
 
       {/* Logged-in user and logout at the bottom. */}
       <div className="rail-user flex items-center gap-3">

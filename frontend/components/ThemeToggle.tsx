@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 //theme function
 export default function ThemeToggle() {
 
-  const[theme, setTheme] = useState("dark")
+  const[theme, setTheme] = useState("light")
 
   useEffect(() => { //on page load, restore saved mode
 
