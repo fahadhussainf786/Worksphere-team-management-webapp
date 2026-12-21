@@ -518,6 +518,7 @@ body:has(.landing-glow) .mouse-glow { display: none; }
 }
 
 /* Project board title: Inter extrabold (size from markup). */
+.board-title { font-weight: 800; letter-spacing: -.02em; }
 
 /* ---------- Mouse-move background glow ---------- */
 /* Fixed layer behind the content. The blue radial gradient is
