@@ -8,7 +8,7 @@ import { Logo } from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 
 // The shape of the user object the API returns.
-export type User = { id: number; name: string; email: string };
+export type User = { id: number; name: string; email: string; is_super_admin?: boolean };
 // The shape of one workspace in the list.
 export type Workspace = { id: number; name: string; slug: string; role: string };
 
@@ -84,9 +84,12 @@ export default function Sidebar() {
         <Link href="/subscription" className={`rail-link ${pathname === "/subscription" ? "rail-link-active" : ""}`}>
           <span className="rail-icon">◇</span> Subscription
         </Link>
-        <Link href="/admin" className={`rail-link ${pathname === "/admin" ? "rail-link-active" : ""}`}>
-          <span className="rail-icon">▦</span> Admin
-        </Link>
+        {/* Admin link only for super admin or workspace owner/admin. */}
+        {(user?.is_super_admin || workspaces.some((w) => w.role === "owner" || w.role === "admin")) && (
+          <Link href="/admin" className={`rail-link ${pathname === "/admin" ? "rail-link-active" : ""}`}>
+            <span className="rail-icon">▦</span> Admin
+          </Link>
+        )}
         <p className="rail-label">Your spaces</p>
         {workspaces.length === 0 && <p className="px-3 py-2 text-sm leading-5 text-slate-300">None yet</p>}
         {workspaces.map((w) => (

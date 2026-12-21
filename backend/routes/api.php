@@ -69,6 +69,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Show one board with its lists and cards.
     Route::get('/projects/{project}', [ProjectController::class, 'show']);
     Route::patch('/projects/{project}', [ProjectController::class, 'update']);
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
 
     // Phase 4: lists (columns) and cards (tasks).
     Route::post('/projects/{project}/lists', [ListController::class, 'store']);

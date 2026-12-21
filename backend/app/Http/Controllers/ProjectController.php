@@ -96,11 +96,39 @@ class ProjectController extends Controller
     {
         // Confirm that the current user can edit this project.
         $request->user()->memberOf($project->workspace_id);
+        // Renaming is admin work: owner/admin or super admin only.
+        // The shared sample account cannot rename sample projects.
+        if ($request->filled('name')) {
+            $this->adminOnly($request, $project);
+            abort_if(strcasecmp($request->user()->email, (string) config('demo.email')) === 0, 403, 'Sample projects cannot be renamed.');
+        }
         // Accept only the project fields this screen can change.
         $data = $request->validate(['name' => 'sometimes|string|max:255', 'background' => 'sometimes|in:aurora,forest,sunset,ocean,midnight']);
         // Save the new project settings.
         $project->update($data);
         return response()->json(['project' => $project]);
+    }
+
+    // Delete a project with its lists and cards (database cascade).
+    public function destroy(Request $request, Project $project): JsonResponse
+    {
+        // Only workspace owner/admin or super admin can delete.
+        $this->adminOnly($request, $project);
+        // The shared sample account cannot delete sample projects,
+        // so Explore live project always stays complete.
+        abort_if(strcasecmp($request->user()->email, (string) config('demo.email')) === 0, 403, 'Sample projects cannot be deleted.');
+        $project->delete();
+        return response()->json(['message' => 'Project deleted.']);
+    }
+
+    // Stop normal members: owner/admin role or super admin only.
+    private function adminOnly(Request $request, Project $project): void
+    {
+        $user = $request->user();
+        $role = $user->workspaceMemberships()
+            ->where('workspace_id', $project->workspace_id)
+            ->value('role');
+        abort_unless($user->is_super_admin || in_array($role, ['owner', 'admin'], true), 403, 'Admin access only.');
     }
 
     // Load the whole board (lists + cards + assignees) with

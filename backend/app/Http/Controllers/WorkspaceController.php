@@ -64,7 +64,7 @@ class WorkspaceController extends Controller
         // Include the user too, so the sidebar needs only this
         // one call instead of /me + /workspaces on every page.
         return response()->json([
-            'user' => $request->user()->only(['id', 'name', 'email']),
+            'user' => $request->user()->only(['id', 'name', 'email', 'is_super_admin']),
             'workspaces' => $workspaces,
         ]);
     }
