@@ -25,7 +25,7 @@ Route::get('/health', function () {
         $database = 'connected';
     } catch (Throwable $e) {
         // If it failed, say so instead of crashing.
-        $database = 'unreachable';
+        $database = 'unreachable: '.substr($e->getMessage(), 0, 180);
     }
 
     // Return the status as JSON.
