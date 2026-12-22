@@ -1,10 +1,15 @@
 {
   "version": 2,
   "functions": {
-    "api/index.php": { "runtime": "vercel-php@0.8.0" }
+    "serverless/index.php": {
+      "runtime": "vercel-php@0.8.0"
+    }
   },
   "routes": [
-    { "src": "/(.*)", "dest": "/api/index.php" }
+    {
+      "src": "/(.*)",
+      "dest": "/serverless/index.php"
+    }
   ],
   "env": {
     "APP_CONFIG_CACHE": "/tmp/config.php",
